@@ -412,7 +412,7 @@ export class PlaygroundRenderer extends BaseRenderer implements IRenderer {
     style.textContent = `
       .code-playground-container {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
         margin: 10px 0;
         border: 1px solid var(--vscode-panel-border, #3a3d41);
@@ -438,14 +438,25 @@ export class PlaygroundRenderer extends BaseRenderer implements IRenderer {
         border-bottom: 1px solid var(--vscode-panel-border, #3a3d41);
       }
       
+      .playground-header {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
       .playground-title {
+        flex: 1 1 auto;
         font-weight: 600;
         font-size: 13px;
+        white-space: normal;
       }
       
       .playground-controls {
         display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 6px;
+        max-width: 100%;
+        margin-inline-start: auto;
       }
       
       .playground-btn {
@@ -555,7 +566,7 @@ export class PlaygroundRenderer extends BaseRenderer implements IRenderer {
       
       @media (max-width: 768px) {
         .code-playground-container {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     `;

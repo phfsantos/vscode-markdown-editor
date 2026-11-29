@@ -1131,15 +1131,24 @@ span[data-has-lightbulb="true"] {
   margin: 8px 0;
 }
 
-/* Dashboard toolbar */
-.dashboard-toolbar {
+.dashboard-header {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 8px 16px;
   background: var(--vscode-editor-background, #1e1e1e);
   border: 1px solid var(--vscode-panel-border, #454545);
   border-radius: 8px 8px 0 0;
+}
+
+.dashboard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin-inline-start: auto;
 }
 
 /* Dashboard toolbar buttons */
@@ -1155,6 +1164,7 @@ span[data-has-lightbulb="true"] {
   align-items: center;
   gap: 4px;
   transition: background 0.2s;
+  white-space: nowrap;
 }
 
 .dashboard-toolbar button:hover {
@@ -1179,13 +1189,13 @@ span[data-has-lightbulb="true"] {
 
 /* Dashboard title */
 .dashboard-title {
-  grid-column: 1 / -1;
+  flex: 1 1 5ch;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: 1.5em;
   font-weight: 600;
   color: var(--vscode-foreground, #cccccc);
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--vscode-panel-border, #454545);
-  margin-bottom: 8px;
 }
 
 /* Widget wrapper */

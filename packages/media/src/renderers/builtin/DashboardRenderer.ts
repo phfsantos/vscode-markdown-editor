@@ -514,9 +514,7 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
         margin: 8px 0;
       `;
 
-      // Create toolbar
-      const toolbar = this.createToolbar(config);
-      wrapper.appendChild(toolbar);
+      wrapper.appendChild(this.createHeader(config));
 
       // Create dashboard container
       const container = document.createElement('div');
@@ -530,7 +528,7 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
       // Use CSS grid with auto-fit for responsiveness
       container.style.cssText = `
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(${minWidgetWidth}px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, ${minWidgetWidth}px), 1fr));
         gap: ${gap}px;
         padding: 16px;
         border-radius: 0 0 8px 8px;
@@ -544,23 +542,6 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
       container.setAttribute('data-max-columns', String(columns));
       container.setAttribute('data-gap', String(gap));
       container.setAttribute('data-min-widget-width', String(minWidgetWidth));
-
-      // Add dashboard title if provided
-      if (config.title) {
-        const titleEl = document.createElement('div');
-        titleEl.className = 'dashboard-title';
-        titleEl.style.cssText = `
-          grid-column: 1 / -1;
-          font-size: 1.5em;
-          font-weight: 600;
-          color: var(--vscode-foreground, #cccccc);
-          padding-bottom: 8px;
-          border-bottom: 1px solid var(--vscode-panel-border, #454545);
-          margin-bottom: 8px;
-        `;
-        titleEl.textContent = config.title;
-        container.appendChild(titleEl);
-      }
 
       const { WidgetRegistry } = window.markdownWidgets;
       if (!WidgetRegistry) {
@@ -619,21 +600,27 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
     }
   }
 
+  private createHeader(config: DashboardConfig): HTMLElement {
+    const header = document.createElement('div');
+    header.className = 'dashboard-header';
+
+    if (config.title) {
+      const title = document.createElement('div');
+      title.className = 'dashboard-title';
+      title.textContent = config.title;
+      header.appendChild(title);
+    }
+
+    header.appendChild(this.createToolbar(config));
+    return header;
+  }
+
   /**
    * Create the dashboard toolbar with settings and edit mode toggle
    */
   private createToolbar(config: DashboardConfig): HTMLElement {
     const toolbar = document.createElement('div');
     toolbar.className = 'dashboard-toolbar';
-    toolbar.style.cssText = `
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 8px 16px;
-      background: var(--vscode-editor-background, #1e1e1e);
-      border: 1px solid var(--vscode-panel-border, #454545);
-      border-radius: 8px 8px 0 0;
-    `;
 
     // Settings button
     const settingsBtn = this.createToolbarButton('⚙️', 'Dashboard Settings', () => {
@@ -654,10 +641,7 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
       }
     );
     editBtn.className = 'dashboard-edit-toggle';
-    if (config.editMode) {
-      editBtn.style.background = 'var(--vscode-button-background, #0e639c)';
-      editBtn.style.color = 'var(--vscode-button-foreground, #ffffff)';
-    }
+    editBtn.classList.toggle('active', !!config.editMode);
 
     toolbar.appendChild(settingsBtn);
     toolbar.appendChild(addBtn);
@@ -673,29 +657,11 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
     const btn = document.createElement('button');
     btn.textContent = text;
     btn.title = title;
-    btn.style.cssText = `
-      padding: 4px 12px;
-      border: 1px solid var(--vscode-button-border, transparent);
-      background: var(--vscode-button-secondaryBackground, #3a3d41);
-      color: var(--vscode-button-secondaryForeground, #cccccc);
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    `;
+    btn.type = 'button';
+    btn.setAttribute('aria-label', title);
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       onClick();
-    });
-    btn.addEventListener('mouseenter', () => {
-      btn.style.background = 'var(--vscode-button-secondaryHoverBackground, #45494e)';
-    });
-    btn.addEventListener('mouseleave', () => {
-      if (!btn.classList.contains('dashboard-edit-toggle') || !this.editMode) {
-        btn.style.background = 'var(--vscode-button-secondaryBackground, #3a3d41)';
-      }
     });
     return btn;
   }
@@ -1100,9 +1066,7 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
         margin: 8px 0;
       `;
 
-      // Create toolbar
-      const toolbar = this.createToolbar(config);
-      wrapper.appendChild(toolbar);
+      wrapper.appendChild(this.createHeader(config));
 
       // Create dashboard container
       const container = document.createElement('div');
@@ -1115,7 +1079,7 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
       
       container.style.cssText = `
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(${minWidgetWidth}px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, ${minWidgetWidth}px), 1fr));
         gap: ${gap}px;
         padding: 16px;
         border-radius: 0 0 8px 8px;
@@ -1128,23 +1092,6 @@ export class DashboardRenderer extends BaseRenderer implements IRenderer {
       container.setAttribute('data-max-columns', String(columns));
       container.setAttribute('data-gap', String(gap));
       container.setAttribute('data-min-widget-width', String(minWidgetWidth));
-
-      // Add dashboard title if provided
-      if (config.title) {
-        const titleEl = document.createElement('div');
-        titleEl.className = 'dashboard-title';
-        titleEl.style.cssText = `
-          grid-column: 1 / -1;
-          font-size: 1.5em;
-          font-weight: 600;
-          color: var(--vscode-foreground, #cccccc);
-          padding-bottom: 8px;
-          border-bottom: 1px solid var(--vscode-panel-border, #454545);
-          margin-bottom: 8px;
-        `;
-        titleEl.textContent = config.title;
-        container.appendChild(titleEl);
-      }
 
       const { WidgetRegistry } = window.markdownWidgets;
       if (!WidgetRegistry) {
