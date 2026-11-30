@@ -79,6 +79,21 @@ export function restoreSelectionBookmark(
     return false;
   }
 
+  // Text offsets are ambiguous at block boundaries: the start of an empty
+  // block (just created by Enter) has the same offset as the end of the line
+  // above it, and resolveTextOffset picks the earlier one. When the live
+  // selection already matches the bookmark, the DOM did not displace it, so
+  // leave it alone instead of snapping the caret back a line.
+  const current = captureSelectionBookmark(root, selection);
+  if (
+    current &&
+    current.startOffset === bookmark.startOffset &&
+    current.endOffset === bookmark.endOffset &&
+    current.direction === bookmark.direction
+  ) {
+    return true;
+  }
+
   const start = resolveTextOffset(root, bookmark.startOffset);
   const end = resolveTextOffset(root, bookmark.endOffset);
   const range = document.createRange();

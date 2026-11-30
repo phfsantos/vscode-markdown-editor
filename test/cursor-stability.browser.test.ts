@@ -116,3 +116,27 @@ test("cursor coordinates count text before a caret across multiple DOM text node
   manager.dispose();
   host.remove();
 });
+
+// Pressing Enter at the end leaves the caret at the start of a new empty
+// block. Its text offset equals the end of the previous line, so an offset
+// bookmark must not move a caret the DOM never displaced.
+for (const [name, html] of [
+  ["a newline-only block", '<p data-block="0">a\n</p><p data-block="0">\n</p>'],
+  ["a block with no text node", '<p data-block="0">a</p><p data-block="0"><br></p>'],
+] as const) {
+  test(`restoring an unchanged caret keeps it on the new empty line (${name})`, () => {
+    editor.innerHTML = html;
+    const blank = editor.querySelectorAll("p")[1];
+    const range = document.createRange();
+    range.setStart(blank, 0);
+    range.collapse(true);
+    window.getSelection()!.removeAllRanges();
+    window.getSelection()!.addRange(range);
+    const bookmark = captureSelectionBookmark(editor);
+
+    expect(restoreSelectionBookmark(editor, bookmark)).toBe(true);
+    const selection = window.getSelection()!;
+    expect(blank.contains(selection.anchorNode)).toBe(true);
+    expect(selection.isCollapsed).toBe(true);
+  });
+}
