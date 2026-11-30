@@ -252,3 +252,21 @@ test('buildRenderedLineMap uses deepest eligible order', testBuildRenderedLineMa
 test('skips injected line number elements', testSkipsInjectedLineNumberElements);
 test('excludes diff spacer and line number gutter from logical lines', testExcludesDiffSpacerAndLineNumberGutterFromLogicalLines);
 test('rebuilds stable line map after undo/redo-style rerenders', testRebuildsStableLineMapAfterUndoRedoStyleRerenders);
+
+test('blank paragraphs are gutter lines only when opted in', () => {
+  const first = el('p', { 'data-block': '0' }, [text('First')]);
+  const newline = el('p', { 'data-block': '0' }, [text('\n')]);
+  const zwsp = el('p', { 'data-block': '0' }, [text('​')]);
+  const br = el('p', { 'data-block': '0' }, [el('br', {})]);
+  const nestedBlank = el('blockquote', {}, [el('p', {}, [el('wbr', {})])]);
+  const emptyDiv = el('div', { id: 'fix-table-ir-wrapper' }, [text('\n  ')]);
+  const last = el('p', { 'data-block': '0' }, [text('Last')]);
+  const root = el('pre', {}, [first, newline, zwsp, br, nestedBlank, emptyDiv, last]);
+
+  // Default stays aligned with the diff/diagnostic contract in rendered-lines fixtures.
+  assert.deepStrictEqual(getRenderedLineElements(root), [first, last]);
+  assert.deepStrictEqual(
+    getRenderedLineElements(root, { includeBlankParagraphs: true }),
+    [first, newline, zwsp, br, nestedBlank.childNodes[0], last],
+  );
+});

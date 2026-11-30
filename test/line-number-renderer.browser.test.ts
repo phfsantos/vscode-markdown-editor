@@ -101,3 +101,22 @@ test('numbers retain navigation after the editor replaces its DOM with a clone',
   root.querySelector<HTMLButtonElement>('[data-vditor-line-number][data-source-line="1"]')!.click();
   expect(window.getSelection()!.anchorNode).toBe(root.querySelectorAll('p')[1]);
 });
+
+test('blank paragraphs typed with Enter get their own line numbers', async () => {
+  const host = document.createElement('div');
+  host.className = 'vditor-ir';
+  host.innerHTML = '<div class="vditor-reset" contenteditable="true"><p data-block="0">First</p><p data-block="0">\n</p><p data-block="0"><wbr></p><p data-block="0"><br></p><p data-block="0">​</p><p data-block="0">Last</p></div>';
+  document.body.append(host);
+  initializeLineNumbers();
+  await frames(5);
+  const root = host.firstElementChild as HTMLElement;
+  const numbers = [...root.querySelectorAll('[data-vditor-line-number]')].map(button => button.textContent);
+  expect(numbers).toEqual(['1', '2', '3', '4', '5', '6']);
+  const blank = root.querySelectorAll('p')[2];
+  const range = document.createRange();
+  range.selectNodeContents(blank);
+  range.collapse(true);
+  window.getSelection()!.removeAllRanges();
+  window.getSelection()!.addRange(range);
+  expect(getSelectedLineNumber(window.getSelection()!, root)).toBe(2);
+});

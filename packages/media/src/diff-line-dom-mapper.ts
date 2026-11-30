@@ -1,4 +1,4 @@
-import { createRenderedLineRules } from '@markdown-editor/core';
+import { createRenderedLineRules, normalizeRenderedLineText } from '@markdown-editor/core';
 
 const ELEMENT_NODE = 1;
 const TEXT_NODE = 3;
@@ -14,6 +14,18 @@ export interface DomLikeElement extends DomLikeNode {
   children?: ArrayLike<DomLikeElement>;
   getAttribute(name: string): string | null;
   hasAttribute(name: string): boolean;
+}
+
+/** Elements Vditor leaves inside a paragraph created by pressing Enter on an empty line. */
+const BLANK_PARAGRAPH_FILLER_TAGS = new Set(['br', 'wbr']);
+
+export interface RenderedLineOptions {
+  /**
+   * Count empty paragraphs (Vditor's `<p>` left by repeated Enter) as lines.
+   * Only the visual gutter opts in: diff and diagnostic targeting map markdown
+   * source lines, where such paragraphs do not exist.
+   */
+  includeBlankParagraphs?: boolean;
 }
 
 const rules = createRenderedLineRules<DomLikeNode>({
@@ -32,9 +44,12 @@ const rules = createRenderedLineRules<DomLikeNode>({
  * normalize it to the paragraph HTML emitted by parseHTMLToLines first.
  * Owning list items, mixed data blocks and code containers keep their subtree.
  */
-export function getRenderedLineElements<T extends DomLikeElement>(contentElement: T): T[] {
+export function getRenderedLineElements<T extends DomLikeElement>(
+  contentElement: T,
+  options: RenderedLineOptions = {},
+): T[] {
   const blocks: T[] = [];
-  collectRenderedLineElements(getChildNodes(contentElement), blocks, true);
+  collectRenderedLineElements(getChildNodes(contentElement), blocks, true, options);
   return blocks;
 }
 
@@ -46,7 +61,12 @@ export function buildRenderedLineMap<T extends DomLikeElement>(contentElement: T
   return lineToDom;
 }
 
-function collectRenderedLineElements<T extends DomLikeElement>(nodes: DomLikeNode[], blocks: T[], emitLooseInline: boolean): void {
+function collectRenderedLineElements<T extends DomLikeElement>(
+  nodes: DomLikeNode[],
+  blocks: T[],
+  emitLooseInline: boolean,
+  options: RenderedLineOptions,
+): void {
   for (const node of nodes) {
     if (!node) {
       continue;
@@ -66,7 +86,7 @@ function collectRenderedLineElements<T extends DomLikeElement>(nodes: DomLikeNod
     }
 
     if (rules.isTransparentContainer(element)) {
-      collectRenderedLineElements(getChildNodes(element), blocks, emitLooseInline);
+      collectRenderedLineElements(getChildNodes(element), blocks, emitLooseInline, options);
       continue;
     }
 
@@ -75,8 +95,13 @@ function collectRenderedLineElements<T extends DomLikeElement>(nodes: DomLikeNod
       continue;
     }
 
+    if (options.includeBlankParagraphs && isBlankParagraph(element)) {
+      blocks.push(element);
+      continue;
+    }
+
     if (rules.isStructuralContainer(element) || rules.shouldDescendIntoChildBlocks(element)) {
-      collectRenderedLineElements(getChildNodes(element), blocks, false);
+      collectRenderedLineElements(getChildNodes(element), blocks, false, options);
       continue;
     }
 
@@ -84,6 +109,21 @@ function collectRenderedLineElements<T extends DomLikeElement>(nodes: DomLikeNod
       continue;
     }
   }
+}
+
+function isBlankParagraph(node: DomLikeElement): boolean {
+  if (getTagName(node) !== 'p') {
+    return false;
+  }
+  return getChildNodes(node).every((child) => {
+    if (child.nodeType === TEXT_NODE) {
+      return normalizeRenderedLineText(child.textContent ?? '') === '';
+    }
+    if (child.nodeType === ELEMENT_NODE) {
+      return BLANK_PARAGRAPH_FILLER_TAGS.has(getTagName(child as DomLikeElement));
+    }
+    return true;
+  });
 }
 
 function shouldSkipMeasurementElement(node: DomLikeElement): boolean {

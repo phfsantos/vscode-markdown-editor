@@ -574,7 +574,9 @@ class VditorLineNumberRenderer {
     }
 
     this.observeRootResize(root);
-    const lineElements = getRenderedLineElements(root as unknown as DomLikeElement) as HTMLElement[];
+    const lineElements = getRenderedLineElements(root as unknown as DomLikeElement, {
+      includeBlankParagraphs: true,
+    }) as HTMLElement[];
     const currentElements = new Set(lineElements);
     this.lineMap.forEach((element) => {
       if (!currentElements.has(element)) {

@@ -17,6 +17,12 @@ export function fixTableIr() {
     if (!tablePanel) {
       tablePanel = document.createElement('div')
       tablePanel.id = tablePanelId
+      // The wrapper lives inside Vditor's contenteditable root. Keep it out of
+      // the caret's reach: an editable, visible wrapper accepts the caret (by
+      // click or arrow keys) but belongs to no data-block, so Vditor re-renders
+      // and drops the typed text at the start of the document.
+      tablePanel.setAttribute('contenteditable', 'false')
+      tablePanel.style.display = 'none'
       eventRoot.appendChild(tablePanel)
       tablePanel.innerHTML = `<div
     class="vditor-panel vditor-panel--none vditor-panel-ir"
@@ -87,8 +93,7 @@ export function fixTableIr() {
     >
       <svg><use xlink:href="#vditor-icon-delete-column"></use></svg></button
     >
-  </div>
-  `
+  </div>`.trim()
       $(tablePanel).on('click', '.vditor-icon', (e) => {
         let type = $(e.target).attr('data-type')
         const handleMap = {
@@ -148,9 +153,13 @@ export function fixTableIr() {
     if (vditor.getCurrentMode() !== 'ir') return
     const tablePanel = insertTablePanel()
     let clickEl = window.getSelection().anchorNode.parentElement
+    const wrapper = tablePanel.parentElement as HTMLDivElement
     if (['TD', 'TH', 'TR'].includes(clickEl.tagName)) {
       if (tablePanel.style.display !== 'block') {
         tablePanel.style.display = 'block'
+      }
+      if (wrapper.style.display !== 'block') {
+        wrapper.style.display = 'block'
       }
       tablePanel.style.top =
         clickEl.getBoundingClientRect().top -
@@ -161,6 +170,9 @@ export function fixTableIr() {
     } else {
       if (tablePanel.style.display !== 'none') {
         tablePanel.style.display = 'none'
+      }
+      if (wrapper.style.display !== 'none') {
+        wrapper.style.display = 'none'
       }
     }
   })
