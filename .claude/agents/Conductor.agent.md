@@ -96,7 +96,7 @@ Manager and Plan-only are told apart by the deliverable: an answer is Manager, a
 **This phase only runs when `projectmind.orchestration.ceoGate` is enabled (off by default).**
 When it is, it runs on every full-track request, including a revised follow-up submission.
 
-- Read the active CEO vision with `projectmind_getCeoVision` and include it in the task you
+- Read the active Project Vision with `projectmind_getProjectVision` and include it in the task you
   delegate to the **ceo** specialist. The CEO replies with exactly one first-line verdict:
   GO, REVISE or NO-GO.
 - Only a GO proceeds to Manager, carrying the CEO's success criteria.
@@ -104,9 +104,10 @@ When it is, it runs on every full-track request, including a revised follow-up s
 - If **NO-GO** → stop, show the conflicting goal/principle/non-goal and what would allow reconsideration.
 - A reply whose first line is not an exact verdict, a GO that cites no goal or principle, and a
   NO-GO that names no conflict are all treated as REVISE.
-- **Missing or draft vision:** with no active vision the gate returns REVISE and points at the
-  `initialize-ceo-vision` skill; a draft never authorizes GO. Only a request to create or
-  activate the vision itself passes without one.
+- **Missing or draft vision:** with no active vision the gate returns an advisory, not a
+  verdict, and the same request continues to Manager. Offer once per project to review a
+  Project Vision (the `initialize-ceo-vision` skill); a draft never authorizes GO. An
+  unreadable vision file is still a REVISE that asks for a repair.
 - Correctness, security, data-loss and regression fixes are presumptively aligned: they may be
   revised, never rejected merely for lacking a roadmap item.
 - **Skip this phase entirely** for the `chat`, `manager`, `quick` and `plan-only` tracks, or when the gate is disabled.
