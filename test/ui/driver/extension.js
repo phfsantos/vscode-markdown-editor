@@ -17,7 +17,7 @@ exports.activate = function(context) {
     return report;
   }
   const register = (id, action) => context.subscriptions.push(vscode.commands.registerCommand(`context-ui.${id}`, action));
-  const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+  const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
   void provider.activate().then(api => {
     context.subscriptions.push(api.onDidChangeActiveContext(() => { void snapshot(); }));
     void snapshot();

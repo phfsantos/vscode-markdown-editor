@@ -1,6 +1,6 @@
 # Publishing Checklist
 
-Repeatable release checklist for **Markdown Studio** (`phfsantos.markdown-editor`).
+Repeatable release checklist for **Markdown Studio** (`pherasoft.markdown-editor`).
 Start every release from a fresh copy of the unchecked list below; do not reuse
 results from a previous release.
 
@@ -53,8 +53,8 @@ the Visual Studio Marketplace.
 
 ## 5. After publishing
 
-- [ ] Marketplace listing (https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor) shows the new version, name, and icon.
-- [ ] Open VSX listing (https://open-vsx.org/extension/phfsantos/markdown-editor) shows the same version.
+- [ ] Marketplace listing (https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor) shows the new version, name, and icon.
+- [ ] Open VSX listing (https://open-vsx.org/extension/pherasoft/markdown-editor) shows the same version.
 - [ ] Install from the Marketplace in a clean profile and open a Markdown file.
 - [ ] Create a GitHub release for the tag with the changelog section.
 

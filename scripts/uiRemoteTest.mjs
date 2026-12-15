@@ -25,7 +25,7 @@ const settings = { 'telemetry.telemetryLevel': 'off', 'extensions.autoUpdate': f
   'markdown-editor.ai.enable': false, 'markdown-editor.ai.enableInlineSuggestions': false };
 await fs.mkdir(path.join(workspace, '.vscode'));
 await fs.writeFile(path.join(workspace, '.vscode/settings.json'), JSON.stringify(settings));
-const providerPath = path.join(extensions, 'phfsantos.markdown-editor-0.5.11');
+const providerPath = path.join(extensions, 'pherasoft.markdown-editor-0.5.11');
 const vsix = process.env.VSCODE_PROVIDER_VSIX || path.join(repo, '.extest/markdown-studio.vsix');
 await fs.access(vsix);
 await new Promise((resolve, reject) => {

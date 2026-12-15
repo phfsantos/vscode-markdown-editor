@@ -29,7 +29,7 @@ exports.activate = async function activate(context) {
   let api;
   async function connectExports() {
     if (api) return api;
-    const extension = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const extension = vscode.extensions.getExtension('pherasoft.markdown-editor');
     const candidate = extension && await extension.activate();
     if (!candidate || candidate.apiVersion !== 1 ||
         typeof candidate.getActiveContext !== 'function' ||

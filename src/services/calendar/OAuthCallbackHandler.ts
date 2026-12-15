@@ -1,12 +1,13 @@
 /**
  * OAuthCallbackHandler - Handles OAuth callbacks via VS Code URI handler
  * 
- * Uses {uriScheme}://phfsantos.markdown-editor/oauth/callback?code=xxx&state=yyy
+ * Uses {uriScheme}://pherasoft.markdown-editor/oauth/callback?code=xxx&state=yyy
  * where uriScheme is 'vscode' or 'vscode-insiders' depending on the VS Code version
  * This allows the browser to redirect back to VS Code after OAuth
  */
 
 import * as vscode from 'vscode';
+import { EXTENSION_ID } from '../../extensionIdentity';
 import { logger } from '../../utils/Logger';
 
 /**
@@ -15,7 +16,7 @@ import { logger } from '../../utils/Logger';
  */
 export function getOAuthRedirectUri(): string {
   // vscode.env.uriScheme returns 'vscode', 'vscode-insiders', 'code-oss', etc.
-  return `${vscode.env.uriScheme}://phfsantos.markdown-editor/oauth/callback`;
+  return `${vscode.env.uriScheme}://${EXTENSION_ID}/oauth/callback`;
 }
 
 // Pending OAuth requests waiting for callbacks

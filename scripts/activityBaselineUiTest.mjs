@@ -19,7 +19,7 @@ if (!process.argv.includes('--clean-child')) {
   const sandbox = mkdtempSync('/private/tmp/md-baseline195-ui-');
   for (const name of ['home', 'workspace', 'extensions', 'chromedriver-mac-x64']) mkdirSync(path.join(sandbox, name));
   writeFileSync(path.join(sandbox, 'workspace/tasks.md'), '- [ ] Same\n- [ ] Same\n');
-  const provider = path.join(sandbox, 'extensions/phfsantos.markdown-editor-0.5.11');
+  const provider = path.join(sandbox, 'extensions/pherasoft.markdown-editor-0.5.11');
   mkdirSync(provider);
   const manifest = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
   delete manifest.scripts;

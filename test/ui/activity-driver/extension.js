@@ -74,7 +74,7 @@ exports.activate = function(context) {
   register('exportsSaved',()=>consumer('report',{uri:vscode.Uri.file(path.join(folder,'saved.md')).toString(),line:1,producer:'saved',label:'Saved Agent'}));
   register('rename',async()=>{const edit=new vscode.WorkspaceEdit();edit.renameFile(uri,vscode.Uri.file(path.join(folder,'renamed.md')));await vscode.workspace.applyEdit(edit);});
   void (async () => {
-    const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
     const wasActive = provider.isActive;
     const credentials = await vscode.commands.executeCommand('markdown-editor.agentActivity.startSession', {id:'cold',label:'Cold activation'});
     await vscode.commands.executeCommand('markdown-editor.agentActivity.endSession', credentials);

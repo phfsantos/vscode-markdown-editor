@@ -47,13 +47,13 @@ describe('Markdown position link parsing', () => {
   test('parses only the extension-owned deep-link contract', () => {
     const targetUri = vscode.Uri.file('/workspace/note.md').toString();
     const parsed = parseExtensionNavigationUri(vscode.Uri.parse(
-      `vscode://phfsantos.markdown-editor/open?uri=${encodeURIComponent(targetUri)}&line=8&character=3`,
+      `vscode://pherasoft.markdown-editor/open?uri=${encodeURIComponent(targetUri)}&line=8&character=3`,
     ));
 
     expect(parsed?.uri.fsPath).toBe('/workspace/note.md');
     expect(parsed?.target).toMatchObject({ position: { line: 7, character: 2 }, origin: 'uri-handler' });
     expect(parseExtensionNavigationUri(vscode.Uri.parse('vscode://wrong.extension/open?line=2'))).toBeNull();
-    expect(parseExtensionNavigationUri(vscode.Uri.parse('vscode://phfsantos.markdown-editor/open?uri=x&line=0'))).toBeNull();
+    expect(parseExtensionNavigationUri(vscode.Uri.parse('vscode://pherasoft.markdown-editor/open?uri=x&line=0'))).toBeNull();
   });
 });
 

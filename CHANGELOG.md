@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Publisher
+
+- Markdown Studio is now published by Pherasoft as `pherasoft.markdown-editor`
+  (previously `phfsantos.markdown-editor`), and the repository moved to
+  https://github.com/Pherasoft/vscode-markdown-editor. Commands,
+  `markdown-editor.*` settings, the `markdown-editor` editor association and
+  extension API v1 are unchanged.
+- Deep links and the calendar OAuth redirect now use the
+  `vscode://pherasoft.markdown-editor/...` authority. Links with the old
+  authority still address the old extension; update them to the new one.
+- VS Code keeps extension state per extension ID, so state stored by the old
+  extension does not carry over: connected calendar accounts need to sign in
+  again, and saved editor toolbar options and Mini Graph options start from
+  their defaults. Markdown files, `markdown-editor.*` settings and editor
+  associations are unaffected. Keep only one of the two extensions
+  enabled, because both contribute the same commands and editor.
+
 ### Diff view
 
 - Markdown Studio opens on both sides of Git and file compare diffs again on

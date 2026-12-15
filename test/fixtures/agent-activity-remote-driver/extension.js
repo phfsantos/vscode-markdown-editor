@@ -10,7 +10,7 @@ exports.activate = context => {
     let credentials;
     try {
       ensure(folder.scheme === 'vscode-remote' && !report.host.nodeRuntime, 'Require remote workspace and browser worker');
-      const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+      const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
       report.providerInBrowser = { exportsApiVersion: provider?.exports?.apiVersion, main: provider?.packageJSON.main, browser: provider?.packageJSON.browser };
       ensure(!provider?.exports?.apiVersion && !provider?.packageJSON.browser, 'Provider must be outside browser host');
       const resource = vscode.Uri.parse(report.expectedUri);

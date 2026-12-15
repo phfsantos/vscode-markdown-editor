@@ -60,10 +60,10 @@ if (!process.argv.includes('--skip-setup')) {
   await vsce.createVSIX({ cwd: staging, packagePath: vsix, dependencies: false, skipLicense: false });
   // VSIX extraction avoids invoking a running user's Code CLI.
   rmSync(path.join(storage, 'vsix'), { recursive: true, force: true });
-  rmSync(path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true, force: true });
+  rmSync(path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true, force: true });
   const unzip = spawnSync('unzip', ['-oq', vsix, '-d', path.join(storage, 'vsix')]);
   if (unzip.status !== 0) throw new Error('VSIX extraction failed');
-  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true });
+  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true });
 
 }
 rmSync(path.join(extensions, 'markdown-studio-tests.agent-activity-consumer-0.0.1'), { recursive: true, force: true });

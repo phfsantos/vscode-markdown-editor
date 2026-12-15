@@ -4,13 +4,13 @@
 
 Visual Markdown editing and connected notes for VS Code.
 
-[![Version](https://img.shields.io/visual-studio-marketplace/v/phfsantos.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/phfsantos.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor)
-[![Rating](https://img.shields.io/visual-studio-marketplace/r/phfsantos.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor)
+[![Version](https://img.shields.io/visual-studio-marketplace/v/pherasoft.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/pherasoft.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor)
+[![Rating](https://img.shields.io/visual-studio-marketplace/r/pherasoft.markdown-editor)](https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor)
 
 Markdown Studio combines **WYSIWYG editing** with **Obsidian-style knowledge management**: wiki-links, an interactive graph view, backlinks, tag management, and Markdown tooling, all inside VS Code.
 
-> **Formerly "Markdown Editor".** Only the display name changed. The extension ID (`phfsantos.markdown-editor`), commands, `markdown-editor.*` settings, and existing editor associations keep working without migration.
+> **Now published by Pherasoft.** Markdown Studio (formerly "Markdown Editor", `phfsantos.markdown-editor`) is published as `pherasoft.markdown-editor`. Commands, `markdown-editor.*` settings and editor associations are unchanged. Install the new extension, then uninstall the old one: both register the same commands and editor, so keep only one enabled. Deep links must use the `vscode://pherasoft.markdown-editor/...` authority, and connected calendar accounts need to sign in again.
 
 ## 📸 Screenshots
 
@@ -79,7 +79,7 @@ Markdown Studio combines **WYSIWYG editing** with **Obsidian-style knowledge man
 
 ## Install
 
-[https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor](https://marketplace.visualstudio.com/items?itemName=phfsantos.markdown-editor)
+[https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor](https://marketplace.visualstudio.com/items?itemName=pherasoft.markdown-editor)
 
 ## Supported syntax
 
@@ -120,12 +120,12 @@ Links between Markdown files can target a source line or a source line and chara
 External tools can use the extension-owned URI handler. Pass the target file as an encoded URI; `character` is optional and defaults to 1:
 
 ```text
-vscode://phfsantos.markdown-editor/open?uri=file%3A%2F%2F%2Fworkspace%2Fnotes%2Fexample.md&line=12&character=5
+vscode://pherasoft.markdown-editor/open?uri=file%3A%2F%2F%2Fworkspace%2Fnotes%2Fexample.md&line=12&character=5
 ```
 
 Line and character values in links are positive and one-based. Internally, character positions use VS Code's zero-based UTF-16 offsets, so Unicode positions follow VS Code's standard cursor semantics. Targets must be existing `.md` or `.markdown` files.
 
-VS Code's generic `--goto file:line:character` option does not select a custom editor and may open the built-in text editor. Use the `vscode://phfsantos.markdown-editor/open` URI when Markdown Studio must open at the requested position.
+VS Code's generic `--goto file:line:character` option does not select a custom editor and may open the built-in text editor. Use the `vscode://pherasoft.markdown-editor/open` URI when Markdown Studio must open at the requested position.
 
 ### 6. Make Markdown Studio the default editor
 

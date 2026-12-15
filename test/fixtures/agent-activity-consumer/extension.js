@@ -23,7 +23,7 @@ exports.activate = function (context) {
       const call = (name, extra = {}) => vscode.commands.executeCommand('markdown-editor.agentActivity.' + name, { ...credentials, ...extra });
       session = { setActivity: activity => call('update', { activity: { ...activity, uri: activity.uri.toString() } }), heartbeat: () => call('heartbeat'), dispose: () => call('endSession') };
     } else {
-      const extension = vscode.extensions.getExtension('phfsantos.markdown-editor');
+      const extension = vscode.extensions.getExtension('pherasoft.markdown-editor');
       const api = extension && await extension.activate();
       if (!api || api.apiVersion !== 1 || !api.activity) throw new Error('Markdown Studio activity API v1 unavailable');
       session = api.activity.createSession(producer);

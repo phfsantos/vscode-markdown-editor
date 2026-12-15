@@ -4,7 +4,7 @@
   "icon": "media/logo.png",
   "description": "Visual Markdown editing and connected notes for VS Code: WYSIWYG editing, wiki-links, backlinks, tags, and a graph view.",
   "version": "0.5.17",
-  "publisher": "phfsantos",
+  "publisher": "pherasoft",
   "private": true,
   "workspaces": {
     "packages": [
@@ -58,7 +58,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/phfsantos/vscode-markdown-editor.git"
+    "url": "https://github.com/Pherasoft/vscode-markdown-editor.git"
   },
   "main": "./dist/extension.js",
   "contributes": {

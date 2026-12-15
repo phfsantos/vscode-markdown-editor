@@ -1,6 +1,6 @@
 # Markdown Studio extension context API
 
-Cooperating VS Code extensions can request the active Markdown Studio document and a verified Markdown source range. The extension ID is `phfsantos.markdown-editor`; API major version is `1`. This API requires consumer adoption. It does not automatically attach custom-editor context to Codex, Claude Code, or GitHub Copilot.
+Cooperating VS Code extensions can request the active Markdown Studio document and a verified Markdown source range. The extension ID is `pherasoft.markdown-editor` (releases before the Pherasoft move used `phfsantos.markdown-editor`; consumers that support both should prefer the new ID); API major version is `1`. This API requires consumer adoption. It does not automatically attach custom-editor context to Codex, Claude Code, or GitHub Copilot.
 
 ## Direct exports in the same extension host
 
@@ -22,7 +22,7 @@ interface MarkdownStudioApiV1 {
 
 export async function activate(context: vscode.ExtensionContext) {
   const extension = vscode.extensions.getExtension<MarkdownStudioApiV1>(
-    'phfsantos.markdown-editor',
+    'pherasoft.markdown-editor',
   );
   const api = await extension?.activate();
   if (!api || api.apiVersion !== 1) return;
@@ -144,7 +144,7 @@ Automated fixture tests run with `yarn vitest run test/agent-context-consumer.te
 
 Codex and Claude integrations can first discover file identity using stable `window.tabGroups.activeTabGroup.activeTab.input`: `TabInputCustom` supplies `uri` and `viewType`, while `TabInputText` supplies a source URI. Subscribe to both tab and group changes and read initial state. Define separate policies for diff, notebook, and unsupported inputs.
 
-For `viewType === 'markdown-editor'`, optionally activate `phfsantos.markdown-editor`, check API version, and consume its exact-range context. If exports are unavailable, call the JSON command. Clear cached state on `undefined`, retain full URI identity, and treat unavailable selection as file-only context. Keep permission, ignored-file, and context-submission decisions in the agent. These are integration notes for a cooperating consumer, not evidence that existing agents already adopt the API. Sending upstream requests is separate work.
+For `viewType === 'markdown-editor'`, optionally activate `pherasoft.markdown-editor`, check API version, and consume its exact-range context. If exports are unavailable, call the JSON command. Clear cached state on `undefined`, retain full URI identity, and treat unavailable selection as file-only context. Keep permission, ignored-file, and context-submission decisions in the agent. These are integration notes for a cooperating consumer, not evidence that existing agents already adopt the API. Sending upstream requests is separate work.
 
 ## Stable API boundary
 
@@ -174,7 +174,7 @@ producer-supplied plain text, not authenticated extension identity. Report only
 work your integration owns; Markdown Studio does not observe arbitrary agents.
 
 ```ts
-const extension = vscode.extensions.getExtension('phfsantos.markdown-editor');
+const extension = vscode.extensions.getExtension('pherasoft.markdown-editor');
 const api = extension && await extension.activate();
 if (!api || api.apiVersion !== 1 || !api.activity) return;
 const session = api.activity.createSession({ id: 'my-extension', label: 'My Agent' });

@@ -11,7 +11,7 @@ const read = name => execFileSync('unzip', ['-p', artifact, `extension/${name}`]
 const entries = execFileSync('unzip', ['-Z1', artifact], { encoding: 'utf8' }).trim().split('\n');
 const manifestBytes = read('package.json');
 const manifest = JSON.parse(manifestBytes);
-assert.equal(`${manifest.publisher}.${manifest.name}`, 'phfsantos.markdown-editor');
+assert.equal(`${manifest.publisher}.${manifest.name}`, 'pherasoft.markdown-editor');
 assert.equal(manifest.displayName, 'Markdown Studio');
 assert.equal(manifest.contributes.customEditors.length, 1);
 assert.equal(manifest.contributes.customEditors[0].viewType, 'markdown-editor');

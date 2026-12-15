@@ -25,7 +25,7 @@ describe('extension URI handling', () => {
     const markdownHandler = { handleUri: vi.fn() };
     const handler = new ExtensionUriHandler(oauthHandler, markdownHandler);
     const uri = vscode.Uri.parse(
-      'vscode://phfsantos.markdown-editor/oauth/callback?code=abc&state=123',
+      'vscode://pherasoft.markdown-editor/oauth/callback?code=abc&state=123',
     );
 
     await handler.handleUri(uri);
@@ -39,7 +39,7 @@ describe('extension URI handling', () => {
     const markdownHandler = { handleUri: vi.fn() };
     const handler = new ExtensionUriHandler(oauthHandler, markdownHandler);
     const uri = vscode.Uri.parse(
-      'vscode://phfsantos.markdown-editor/open?uri=file%3A%2F%2F%2Fnote.md&line=2',
+      'vscode://pherasoft.markdown-editor/open?uri=file%3A%2F%2F%2Fnote.md&line=2',
     );
 
     await handler.handleUri(uri);

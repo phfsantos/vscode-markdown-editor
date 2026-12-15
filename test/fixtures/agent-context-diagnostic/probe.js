@@ -59,7 +59,7 @@ async function run() {
   try {
     diagnostic = await vscode.extensions.getExtension('markdown-studio-tests.markdown-studio-context-diagnostic').activate();
     await vscode.extensions.getExtension('markdown-studio-tests.agent-context-consumer').activate();
-    const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
     providerWasActiveBeforeProbe = provider.isActive;
     if (!providerWasActiveBeforeProbe) {
       const initialCommand = await vscode.commands.executeCommand('markdown-editor.getActiveContext');

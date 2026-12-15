@@ -1,6 +1,7 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 import type { SourceNavigationTarget, SourcePosition } from '@markdown-editor/core';
+import { EXTENSION_ID } from '../extensionIdentity';
 
 export interface ParsedSourceNavigation {
   uri: vscode.Uri;
@@ -40,7 +41,7 @@ export function parseMarkdownPositionLink(href: string, baseUri: vscode.Uri): Pa
 }
 
 export function parseExtensionNavigationUri(uri: vscode.Uri): ParsedSourceNavigation | null {
-  if (uri.scheme !== 'vscode' || uri.authority !== 'phfsantos.markdown-editor' || uri.path !== '/open') {
+  if (uri.scheme !== 'vscode' || uri.authority.toLowerCase() !== EXTENSION_ID || uri.path !== '/open') {
     return null;
   }
   const query = new URLSearchParams(uri.query);

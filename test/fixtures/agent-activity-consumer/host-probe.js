@@ -22,7 +22,7 @@ exports.run = async () => {
   };
   try {
     assert.equal(vscode.version, '1.95.0');
-    const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
     assert.equal(Boolean(provider), process.env.MARKDOWN_BASELINE_PROVIDER === 'present');
     report.checks.push(provider ? 'Markdown Studio present; no activity calls' : 'Markdown Studio absent from extension registry'); save();
     if (provider) await bounded('provider.activate (no activity calls)', async () => {

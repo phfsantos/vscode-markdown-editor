@@ -136,6 +136,7 @@ export const languages = {
 };
 
 export const env = {
+  uriScheme: 'vscode',
   clipboard: {
     async writeText(value: string) {
       __state.clipboardWrites.push(value);

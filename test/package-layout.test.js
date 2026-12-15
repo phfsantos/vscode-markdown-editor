@@ -200,7 +200,7 @@ test('.vscodeignore keeps only runtime assets', testVsixIgnoreKeepsOnlyRuntimeAs
 test('Markdown Studio branding preserves the installed extension identity', () => {
   assert.strictEqual(packageJson.displayName, 'Markdown Studio');
   assert.strictEqual(packageJson.name, 'markdown-editor');
-  assert.strictEqual(packageJson.publisher, 'phfsantos');
+  assert.strictEqual(packageJson.publisher, 'pherasoft');
   assert.strictEqual(packageJson.contributes.customEditors.length, 1);
   assert.strictEqual(packageJson.contributes.customEditors[0].viewType, 'markdown-editor');
   assert.strictEqual(packageJson.contributes.customEditors[0].displayName, 'Markdown Studio');

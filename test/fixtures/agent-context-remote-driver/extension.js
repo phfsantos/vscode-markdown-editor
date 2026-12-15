@@ -39,7 +39,7 @@ exports.activate = function activate(context) {
     ensure(Boolean(vscode.env.remoteName), 'Expected an actual remote authority');
     report.consumerHost = await vscode.commands.executeCommand('agent-context-consumer.getHostInfo');
     ensure(report.consumerHost && !report.consumerHost.nodeRuntime, 'Consumer must run in the browser worker');
-    const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
     report.providerInBrowser = provider ? { isActive: provider.isActive, extensionKind: provider.extensionKind,
       main: provider.packageJSON.main, browser: provider.packageJSON.browser,
       extensionUri: provider.extensionUri.toString(), exportsApiVersion: provider.exports?.apiVersion } : { visible: false };

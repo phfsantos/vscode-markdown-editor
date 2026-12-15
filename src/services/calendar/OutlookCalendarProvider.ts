@@ -198,7 +198,7 @@ export class OutlookCalendarProvider implements CalendarProvider {
   
   /**
    * Authenticate with Microsoft using custom OAuth flow with PKCE
-   * Uses VS Code URI handler for redirect (vscode://phfsantos.markdown-editor/oauth/callback)
+   * Uses VS Code URI handler for redirect (vscode://pherasoft.markdown-editor/oauth/callback)
    */
   public async authenticate(): Promise<boolean> {
     try {

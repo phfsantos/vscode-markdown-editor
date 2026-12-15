@@ -11,7 +11,7 @@ exports.run = async () => {
   let credentials;
   try {
     assert.equal(vscode.version, '1.95.0');
-    const provider = vscode.extensions.getExtension('phfsantos.markdown-editor');
+    const provider = vscode.extensions.getExtension('pherasoft.markdown-editor');
     const wasActive = provider.isActive;
     credentials = await vscode.commands.executeCommand('markdown-editor.agentActivity.startSession', { id: 'baseline', label: 'Baseline Agent' });
     report.coldCommandActivation = { wasActive, activated: provider.isActive };

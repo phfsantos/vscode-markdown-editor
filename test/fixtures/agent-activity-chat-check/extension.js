@@ -76,7 +76,7 @@ exports.activate = context => {
     if (line < 0) throw new Error('tasks.md has no Markdown checkbox task');
     const before = await snapshot(doc);
     report = { timestamp: new Date().toISOString(), vscode: vscode.version, uri: doc.uri.toString(),
-      markdownStudioVersion: vscode.extensions.getExtension('phfsantos.markdown-editor')?.packageJSON.version,
+      markdownStudioVersion: vscode.extensions.getExtension('pherasoft.markdown-editor')?.packageJSON.version,
       copilotChatVersion: vscode.extensions.getExtension('GitHub.copilot-chat')?.packageJSON.version,
       nativeChatCompetition: 'Requires screenshots of actual pending native Chat edits; this probe cannot certify that session.',
       taskLineZeroBased: line, before, reported: false };

@@ -94,7 +94,7 @@ describe('Markdown Studio packaged release readiness', function() {
   it('loads the installed VSIX with its stable identity and renders the editor', async () => {
     const state = await bridge({ op: 'open' });
     assert.equal(state.extension.displayName, process.env.MARKDOWN_RELEASE_EXPECT_NAME ?? 'Markdown Studio');
-    assert.equal(`${state.extension.publisher}.${state.extension.name}`, 'phfsantos.markdown-editor');
+    assert.equal(`${state.extension.publisher}.${state.extension.name}`, 'pherasoft.markdown-editor');
     assert.equal(state.extension.contributes.customEditors.length, 1);
     assert.equal(state.extension.contributes.customEditors[0].viewType, 'markdown-editor');
     assert.equal(state.inlineAI, false);
@@ -102,7 +102,7 @@ describe('Markdown Studio packaged release readiness', function() {
     await screenshot('editor');
   });
   it('shows the installed name, version and colored icon in native details', async () => {
-    const state = await hostCommand('extension.open', ['phfsantos.markdown-editor']);
+    const state = await hostCommand('extension.open', ['pherasoft.markdown-editor']);
     await eventually(async () => {
       const text = await driver().findElement(By.css('.extension-editor')).getText();
       assert.match(text, /Markdown Studio/); assert.ok(text.includes(state.extension.version)); return true;
@@ -114,7 +114,7 @@ describe('Markdown Studio packaged release readiness', function() {
   });
   it('retains native settings keys and shows the Markdown Studio Output channel', async () => {
     await bridge({ op: 'open' });
-    await hostCommand('workbench.action.openSettings', ['@ext:phfsantos.markdown-editor']);
+    await hostCommand('workbench.action.openSettings', ['@ext:pherasoft.markdown-editor']);
     const state = await bridge({ op: 'snapshot' }); assert.equal(state.extension.contributes.configuration.title, 'Markdown Studio');
     await eventually(async () => { assert.match(await driver().findElement(By.css('.settings-editor')).getText(), /Markdown-editor/i); return true; });
     await screenshot('native-settings');
@@ -195,6 +195,24 @@ describe('Markdown Studio packaged release readiness', function() {
       for (const header of headers) { if ((await header.getText()).includes(name)) { const expanded = await header.getAttribute('aria-expanded'); if ((name === 'QUICK NOTES' && expanded === 'true') || (name !== 'QUICK NOTES' && expanded === 'false')) await header.click(); } }
     }
     await screenshot('connected-notes-sidebar');
+  });
+  it('opens a deep link addressed to the installed identity in Markdown Studio', async () => {
+    await hostCommand('workbench.action.closeAllEditors');
+    const target = path.join(workspace, 'other.md');
+    const link = `vscode://pherasoft.markdown-editor/open?uri=${encodeURIComponent(require('node:url').pathToFileURL(target).href)}&line=1`;
+    assert.equal(await bridge({ op: 'openUri', uri: link }), true);
+    // VS Code routes the authority to the installed extension and asks for consent by its display name.
+    const dialog = await eventually(async () => {
+      const box = await driver().findElement(By.css('.monaco-dialog-box'));
+      assert.match(await box.getText(), /Allow 'Markdown Studio' extension to open this URI\?/);
+      return box;
+    });
+    await screenshot('deep-link-consent');
+    await dialog.findElement(By.xpath(".//*[contains(@class,'monaco-button') and normalize-space(.)='Open']")).click();
+    // Deep-link navigation opens Markdown Studio's own webview panel, which exposes no tab URI.
+    const tab = await eventually(async () => (await bridge({ op: 'snapshot' })).tabs.find(entry => entry.label === 'other.md'));
+    assert.match(tab.viewType, /(^|-)markdown-editor$/);
+    fs.writeFileSync(path.join(storage, 'deep-link.json'), JSON.stringify({ link, tab }, null, 2));
   });
   it('records the native editor-type picker and its provider suffix', async () => {
     await bridge({ op: 'open' });

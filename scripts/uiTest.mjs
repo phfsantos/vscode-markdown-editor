@@ -55,10 +55,10 @@ const suppliedVsix = process.env.MARKDOWN_UI_TEST_VSIX;
 if (suppliedVsix && !process.argv.includes('--skip-setup')) {
   if (!existsSync(suppliedVsix)) throw new Error(`MARKDOWN_UI_TEST_VSIX does not exist: ${suppliedVsix}`);
   rmSync(path.join(storage, 'vsix'), { recursive: true, force: true });
-  rmSync(path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true, force: true });
+  rmSync(path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true, force: true });
   const unzip = spawnSync('unzip', ['-oq', suppliedVsix, '-d', path.join(storage, 'vsix')]);
   if (unzip.status !== 0) throw new Error('VSIX extraction failed');
-  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true });
+  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true });
 } else if (!process.argv.includes('--skip-setup')) {
   // Fresh production assets; never exercise an old installed build after source edits.
   for (const args of [['build:extension'], ['--cwd','packages/media','build']]) {
@@ -90,10 +90,10 @@ if (suppliedVsix && !process.argv.includes('--skip-setup')) {
   await vsce.createVSIX({ cwd: staging, packagePath: vsix, dependencies: false, skipLicense: false });
   // VSIX extraction avoids invoking a running user's Code CLI.
   rmSync(path.join(storage, 'vsix'), { recursive: true, force: true });
-  rmSync(path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true, force: true });
+  rmSync(path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true, force: true });
   const unzip = spawnSync('unzip', ['-oq', vsix, '-d', path.join(storage, 'vsix')]);
   if (unzip.status !== 0) throw new Error('VSIX extraction failed');
-  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'phfsantos.markdown-editor-0.5.11'), { recursive: true });
+  cpSync(path.join(storage, 'vsix/extension'), path.join(extensions, 'pherasoft.markdown-editor-0.5.11'), { recursive: true });
 
 }
 rmSync(path.join(extensions, 'markdown-studio-tests.agent-context-consumer-0.0.1'), { recursive: true, force: true });
