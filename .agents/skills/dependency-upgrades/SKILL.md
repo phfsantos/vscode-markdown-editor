@@ -55,8 +55,10 @@ its Holds and Vditor 4 audit sections say what is blocked and why.
   declared types of internals).
 - **The vitest family moves in lockstep.** `@vitest/browser-playwright` is pinned
   exactly; moving `vitest` alone splits `@vitest/mocker`, and the nested copy
-  cannot resolve the nohoisted `vite`. After a playwright bump run
-  `npx playwright install chromium`.
+  cannot resolve the nohoisted `vite`. Since vitest 5, `vite` is a peer: every
+  workspace that runs vitest (root, core, widgets) declares it. vitest 5 writes
+  attachments to `.vitest/`, which `.vscodeignore` must exclude. After a
+  playwright bump run `npx playwright install chromium`.
 - **`@types/vscode` follows `engines.vscode`.** Raise them together, only as a
   separately recorded decision.
 - **Prove a hold, then record it** with its reason and how to unblock it (run
