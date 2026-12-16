@@ -1,0 +1,42 @@
+name: Dependency guard
+# Fails when a change resolves any dependency to a LOWER version than its base,
+# or makes @types/vscode newer than engines.vscode (scripts/check-no-downgrade.mjs).
+# Fold this job into the push/PR CI workflow when roadmap item r-now-push-ci lands.
+on:
+  push:
+    branches: ["**"]
+    paths: ["yarn.lock", "**/package.json", "scripts/check-no-downgrade.mjs", ".github/workflows/deps-check.yml"]
+  pull_request:
+    paths: ["yarn.lock", "**/package.json", "scripts/check-no-downgrade.mjs", ".github/workflows/deps-check.yml"]
+permissions:
+  contents: read
+jobs:
+  deps-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The guard reads yarn.lock at the base commit with `git show`.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Choose the base commit
+        id: base
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="origin/$PR_BASE"
+          elif [ -n "$PUSH_BEFORE" ] && ! echo "$PUSH_BEFORE" | grep -qE '^0+$' && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            base="$PUSH_BEFORE"
+          else
+            # New branch (or unknown before-commit): compare with the default branch.
+            base="origin/master"
+          fi
+          echo "ref=$base" >> "$GITHUB_OUTPUT"
+      # No install needed: the guard uses only Node built-ins and git.
+      - name: No downgrades, @types/vscode within engines.vscode
+        run: node scripts/check-no-downgrade.mjs --base "${{ steps.base.outputs.ref }}"

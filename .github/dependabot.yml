@@ -1,0 +1,29 @@
+# Dependency update PRs grouped by the waves in docs/dependency-upgrades.md, so
+# each PR moves one wave and a regression bisects to it. Every PR still has to
+# pass the Dependency guard workflow (no downgrades).
+version: 2
+updates:
+  - package-ecosystem: npm
+    # Yarn v1 workspaces: the root manifest and lockfile cover packages/*.
+    directories: ["/", "/packages/core", "/packages/media", "/packages/widgets"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 6
+    groups:
+      toolchain:
+        patterns: ["typescript", "esbuild", "@types/node", "vitest", "@vitest/*", "vite", "@vitejs/*", "vite-plugin-dts", "playwright"]
+      lint:
+        patterns: ["eslint", "@typescript-eslint/*"]
+      vditor:
+        patterns: ["vditor"]
+      widget-runtime:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom", "recharts", "@lit/react", "@testing-library/react", "jsdom", "dompurify"]
+    ignore:
+      # Vditor majors change editor behaviour (see the Vditor 4 audit); upgrade by hand.
+      - dependency-name: "vditor"
+        update-types: ["version-update:semver-major"]
+      # @types/vscode follows engines.vscode; raising either is a separate decision.
+      - dependency-name: "@types/vscode"
+      # Held, see Holds in docs/dependency-upgrades.md.
+      - dependency-name: "jquery"
+        update-types: ["version-update:semver-major"]

@@ -7,7 +7,7 @@
   "modulesInOutput": 71,
   "bytesInOutput": 82810,
   "shippedImporters": [
-    "src/utils.ts -> undefined",
+    "src/utils.ts -> @testing-library/user-event/dist/keyboard",
     "src/fix-table-ir.ts -> @testing-library/user-event/dist/keyboard"
   ]
 }
