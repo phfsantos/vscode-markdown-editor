@@ -1,8 +1,6 @@
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import {Webview} from 'vscode'
 import $ from 'jquery';
-require('jquery-confirm')(window, $);
-import 'jquery-confirm/css/jquery-confirm.css';
 
 import _ from 'lodash'
 import Vditor from 'vditor'
@@ -20,26 +18,6 @@ declare global {
   }
 }
 
-export function confirm(msg, onOk) {
-  $.confirm({
-    title: '',
-    animation: 'top',
-    closeAnimation: 'top',
-    animateFromElement: false,
-    boxWidth: '300px',
-    useBootstrap: false,
-    content: msg,
-    buttons: {
-      cancel: {
-        text: 'Cancel',
-      },
-      confirm: {
-        text: 'Confirm',
-        action: onOk,
-      },
-    },
-  })
-}
 // 切换 content-theme 时自动修改 vditor theme
 export function fixDarkTheme() {
   let $ct = document.querySelector('[data-type="content-theme"]')

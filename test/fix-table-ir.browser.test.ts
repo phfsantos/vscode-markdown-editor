@@ -73,3 +73,32 @@ test('arrow-key navigation past the last paragraph never lands in the wrapper', 
   selection.modify('move', 'forward', 'character');
   expect(wrapper().contains(selection.anchorNode)).toBe(false);
 });
+
+// jQuery delegation (`$(panel).on('click', '.vditor-icon', …)`) routes a panel
+// click to the matching Vditor table hotkey, dispatched on the IR root.
+const isMac = navigator.platform.toLowerCase().includes('mac');
+const tableHotkeys: Array<[type: string, key: string, shift: boolean]> = [
+  ['insertRowB', '=', false],
+  ['deleteRow', '-', false],
+  ['insertRowA', 'f', true],
+  ['left', 'l', true],
+];
+
+for (const [type, key, shift] of tableHotkeys) {
+  test(`the ${type} panel button sends Vditor its table hotkey`, async () => {
+    clickAt(root.querySelector('td')!.firstChild!);
+    const seen: KeyboardEvent[] = [];
+    const onKeydown = (e: KeyboardEvent) => seen.push(e);
+    root.addEventListener('keydown', onKeydown);
+    try {
+      wrapper().querySelector<HTMLElement>(`[data-type="${type}"]`)!.click();
+      await new Promise(resolve => setTimeout(resolve, 50));
+    } finally {
+      root.removeEventListener('keydown', onKeydown);
+    }
+    const hotkey = seen.find(e => e.key.toLowerCase() === key);
+    expect(hotkey, `keydown ${key} for ${type}`).toBeDefined();
+    expect(isMac ? hotkey!.metaKey : hotkey!.ctrlKey).toBe(true);
+    expect(hotkey!.shiftKey).toBe(shift);
+  });
+}

@@ -1,5 +1,4 @@
-/* @import url('vditor/dist/index.css');
-@import url('jquery-confirm/css/jquery-confirm.css'); */
+/* @import url('vditor/dist/index.css'); */
 
 /* Comprehensive reset for full window coverage */
 * {
@@ -559,12 +558,6 @@ body[data-use-vscode-theme-color="1"] .vditor {
 
 .vditor-reset {
   padding-left: 35px !important;
-}
-.jconfirm {
-  color: black;
-}
-.jconfirm-buttons button {
-  text-transform: none!important;
 }
 
 /* Dialog element base styles matching VS Code theme */

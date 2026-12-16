@@ -59,11 +59,12 @@ its Holds and Vditor 4 audit sections say what is blocked and why.
   `npx playwright install chromium`.
 - **`@types/vscode` follows `engines.vscode`.** Raise them together, only as a
   separately recorded decision.
-- **Prove a hold, then record it** with its reason and how to unblock it. jQuery 4
-  is held because jquery-confirm calls `$.trim`:
-  `node scripts/check-jquery-confirm-compat.cjs` exits 1 when a dialog fails to
-  render. Packages imported by shipped webview code stay runtime dependencies;
-  prove it with an esbuild metafile of `packages/media/src/main.ts`.
+- **Prove a hold, then record it** with its reason and how to unblock it (run
+  the failing case and keep its output in the ledger). Packages imported by
+  shipped webview code stay runtime dependencies; prove what ships with an
+  esbuild metafile of `packages/media/src/main.ts`. Before working around a
+  blocking dependency, check it has a live caller: jquery-confirm held jQuery 4
+  for a `confirm()` wrapper nothing imported.
 - **Check what ships.** `npx --package=@vscode/vsce@4.1.1 vsce ls --no-dependencies`
   must list only the bundles plus CHANGELOG, LICENSE, README and package.json;
   new root config files need a `.vscodeignore` entry.
