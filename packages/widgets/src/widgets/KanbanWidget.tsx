@@ -304,7 +304,7 @@ export const KanbanWidget: React.FC<ReactWidgetProps> = ({ config, data, onUpdat
 
 // Add useMemo import
 function useMemo<T>(factory: () => T, deps: React.DependencyList): T {
-  const ref = React.useRef<{ value: T; deps: React.DependencyList }>();
+  const ref = React.useRef<{ value: T; deps: React.DependencyList } | undefined>(undefined);
   
   if (!ref.current || !deps.every((dep, i) => Object.is(dep, ref.current!.deps[i]))) {
     ref.current = { value: factory(), deps };

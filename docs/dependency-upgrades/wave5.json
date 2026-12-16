@@ -1,0 +1,67 @@
+{
+  "label": "wave5",
+  "commit": "8a4540f",
+  "dirty": true,
+  "node": "v22.22.3",
+  "date": "2026-12-16T20:38:05.335Z",
+  "logs": "/private/tmp/md-gates-wave5",
+  "gates": {
+    "lint": {
+      "command": "yarn lint",
+      "exitCode": 0,
+      "seconds": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "check-types": {
+      "command": "yarn check-types",
+      "exitCode": 0,
+      "seconds": 14,
+      "errors": 0
+    },
+    "test": {
+      "command": "yarn test",
+      "exitCode": 0,
+      "seconds": 33,
+      "runs": 3,
+      "passed": 897,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test:browser": {
+      "command": "yarn test:browser",
+      "exitCode": 0,
+      "seconds": 9,
+      "runs": 1,
+      "passed": 213,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package": {
+      "command": "yarn package && vsce@4.1.1 package --no-dependencies",
+      "exitCode": 0,
+      "seconds": 138,
+      "bytes": {
+        "vsix": 7764363,
+        "dist/extension.js": 1776872,
+        "out/media/main.js": 2010886,
+        "out/media": 30860513,
+        "out/widgets": 6927243
+      }
+    },
+    "test:ui:release": {
+      "command": "MARKDOWN_UI_VSIX=<vsix> yarn test:ui:release",
+      "exitCode": 0,
+      "seconds": 67,
+      "evidence": "/private/tmp/md-release-Qtrz48",
+      "release": {
+        "tests": 10,
+        "failures": 0
+      },
+      "diff": {
+        "tests": 14,
+        "failures": 0
+      }
+    }
+  }
+}
