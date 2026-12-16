@@ -4,6 +4,7 @@ import "./agent-activity.css";
 import { EditorContextController } from "./editor-context-controller";
 
 import { fixCut, fixLinkClick, saveVditorOptions } from "./utils";
+import { installVditorInlineHandlerShims } from "./vditor-inline-handlers";
 
 import "vditor/dist/index.css";
 // Note: Vditor i18n and icons are loaded as separate <script> tags in the HTML
@@ -30,6 +31,9 @@ import {
   type HostMessage,
   type HostMessageRoutes,
 } from "./host-message-router";
+
+// The webview CSP blocks inline handlers; restore Vditor's copy/preview controls.
+installVditorInlineHandlerShims();
 
 const agentActivity = new AgentActivityController({
   getMarkdown: () => window.vditor?.getValue() ?? '',

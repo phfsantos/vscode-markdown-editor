@@ -1,0 +1,32 @@
+{
+  "label": "followup-csp-ui",
+  "commit": "e5b3d10",
+  "dirty": true,
+  "node": "v22.22.3",
+  "date": "2026-12-16T21:41:27.897Z",
+  "logs": "/private/tmp/md-gates-followup-csp-ui",
+  "gates": {
+    "package": {
+      "command": "reuse /private/tmp/claude-1133671539/csp.vsix",
+      "exitCode": 0,
+      "seconds": 0,
+      "bytes": {
+        "vsix": 7767470
+      }
+    },
+    "test:ui:release": {
+      "command": "MARKDOWN_UI_VSIX=<vsix> yarn test:ui:release",
+      "exitCode": 0,
+      "seconds": 63,
+      "evidence": "/private/tmp/md-release-gX3TD5",
+      "release": {
+        "tests": 10,
+        "failures": 0
+      },
+      "diff": {
+        "tests": 14,
+        "failures": 0
+      }
+    }
+  }
+}

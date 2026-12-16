@@ -24,8 +24,8 @@ function assertBuildArtifacts() {
   }
 
   const webviewHtml = readFileSync(join(process.cwd(), 'src/app/webviewHtml.ts'), 'utf8');
-  const widgetScript = webviewHtml.indexOf('<script src="${widgetBundleUri}"></script>');
-  const mediaScript = webviewHtml.indexOf('${JsFiles.map((f) => `<script src="${f}"></script>`).join("\\n")}');
+  const widgetScript = webviewHtml.indexOf('<script nonce="${nonce}" src="${widgetBundleUri}"></script>');
+  const mediaScript = webviewHtml.indexOf('${JsFiles.map((f) => `<script nonce="${nonce}" src="${f}"></script>`).join("\\n")}');
   assert.ok(widgetScript >= 0, 'Expected the webview HTML to load the widget bundle');
   assert.ok(mediaScript >= 0, 'Expected the webview HTML to load the media bundle');
   assert.ok(widgetScript < mediaScript, 'The widget bundle must load before the media bundle');

@@ -54,8 +54,8 @@ function testWebviewLoadsWidgetsBeforeMedia() {
     path.join(rootDir, 'src', 'app', 'webviewHtml.ts'),
     'utf8'
   );
-  const widgetScript = webviewHtml.indexOf('<script src="${widgetBundleUri}"></script>');
-  const mediaScript = webviewHtml.indexOf('${JsFiles.map((f) => `<script src="${f}"></script>`).join("\\n")}');
+  const widgetScript = webviewHtml.indexOf('<script nonce="${nonce}" src="${widgetBundleUri}"></script>');
+  const mediaScript = webviewHtml.indexOf('${JsFiles.map((f) => `<script nonce="${nonce}" src="${f}"></script>`).join("\\n")}');
 
   assert.ok(widgetScript >= 0, 'Expected the widget script in the webview shell');
   assert.ok(mediaScript >= 0, 'Expected the media script in the webview shell');
