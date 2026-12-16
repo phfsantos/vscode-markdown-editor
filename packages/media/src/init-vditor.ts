@@ -1,7 +1,7 @@
 import { openContextMenu } from "./context-menu-controller";
 import { merge } from "lodash";
 import Vditor from "vditor";
-import { format } from "date-fns";
+import { uploadFileName } from "./upload-file-name";
 // Import Predictionary v1.6.0 - ES6 module with proper exports
 import Predictionary from "predictionary/src/index.mjs";
 import { lang } from "./lang";
@@ -854,9 +854,7 @@ export function initVditor(msg) {
           files.map(async (f) => {
             return {
               base64: await fileToBase64(f),
-              name: `${format(new Date(), "yyyyMMdd_HHmmss")}_${
-                f.name
-              }`.replace(/[^\w-_.]+/, "_"),
+              name: uploadFileName(f.name),
             };
           })
         );
