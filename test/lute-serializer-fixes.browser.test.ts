@@ -4,9 +4,9 @@
  * init-vditor.ts, and in the fidelity harness) corrects the HTML they read.
  * Each case renders Markdown with Lute and must serialize back unchanged.
  */
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import "vditor/dist/js/lute/lute.min.js";
-import { installLuteSerializerFixes } from "../packages/media/src/lute-serializer-fixes";
+import { installLuteSerializerFixes, prepareSerializerHtml } from "../packages/media/src/lute-serializer-fixes";
 
 function fixedLute() {
   const lute = (window as any).Lute.New();
@@ -52,4 +52,19 @@ test("the WYSIWYG serializer's own table-code escaping is left alone", () => {
   const table = "| a        | b |\n| -------- | - |\n| `x \\| y` | 1 |\n";
   const plain = (window as any).Lute.New();
   expect(wysiwyg(table)).toBe(plain.VditorDOM2Md(plain.Md2VditorDOM(table)));
+});
+
+test("a document whose only ampersand is in prose is not re-parsed on each serialize", () => {
+  // The serializer runs on every keystroke; the pre-pass must stay a string check
+  // unless the document has a construct it corrects.
+  const lute = (window as any).Lute.New();
+  const html = lute.Md2VditorIRDOM("Fish & chips, salt & vinegar.\n\nMore text.\n");
+  expect(html).toContain("&amp;");
+  const createElement = vi.spyOn(document, "createElement");
+  try {
+    expect(prepareSerializerHtml(html)).toBe(html);
+    expect(createElement).not.toHaveBeenCalledWith("template");
+  } finally {
+    createElement.mockRestore();
+  }
 });

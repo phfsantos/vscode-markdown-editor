@@ -38,7 +38,7 @@ function textNodesOf(element: Element): Text[] {
 
 /** The serializer input with every fix applied (unchanged when none applies). */
 export function prepareSerializerHtml(html: string, mode: "ir" | "wysiwyg" = "ir"): string {
-  const codeEntities = html.includes("&amp;");
+  const codeEntities = html.includes("&amp;") && (html.includes("vditor-ir__marker--pre") || html.includes("vditor-wysiwyg__pre"));
   const tablePipes = mode === "ir" && html.includes("<table") && html.includes("|");
   const quotedNbsp = html.includes("<blockquote") && /\u00a0|&nbsp;/.test(html) && !html.includes(NBSP_SENTINEL);
   if (!codeEntities && !tablePipes && !quotedNbsp) return html;
