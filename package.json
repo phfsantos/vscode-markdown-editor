@@ -656,7 +656,8 @@
     "test:unit": "vitest run --coverage",
     "test:watch": "vitest",
     "test:ui": "node scripts/uiTest.mjs",
-    "test:ui:release": "node scripts/uiReleaseTest.mjs"
+    "test:ui:release": "node scripts/uiReleaseTest.mjs",
+    "deps:check": "node scripts/check-no-downgrade.mjs"
   },
   "devDependencies": {
     "@types/node": "^12.20.55",
