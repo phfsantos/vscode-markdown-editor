@@ -29,4 +29,3 @@ data: {"timeLeft": 1500, "isRunning": false}
 ```
 
 After the widgets.
-

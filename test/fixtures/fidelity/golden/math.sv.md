@@ -7,4 +7,3 @@ $$
 $$
 
 Digits inline $1+1=2$ here.
-

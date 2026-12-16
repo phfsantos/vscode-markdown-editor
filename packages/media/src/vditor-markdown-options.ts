@@ -18,4 +18,6 @@ export const VDITOR_MARKDOWN_OPTIONS = {
   // untitled `> [!warning]` gains a ` warning` title). Keep them as plain
   // blockquotes so the source round-trips as it did on 3.11.2.
   callout: false,
+  // Vditor 4 made inline math a Lute option (default true); pin the 3.x behaviour.
+  inlineMath: true,
 };

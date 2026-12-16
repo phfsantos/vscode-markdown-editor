@@ -7,4 +7,3 @@ Trailing  two NBSPs and a   run.
 | Cell A | B |
 | --- | --- |
 | x y | z |
-

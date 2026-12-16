@@ -84,7 +84,7 @@ function assertFixtureStructure(markdown: string): void {
 }
 
 test("pinned Vditor converts custom blocks through IR DOM before and after SVG rendering", () => {
-  assert.strictEqual(vditorPackage.version, "3.11.3");
+  assert.strictEqual(vditorPackage.version, "4.0.1");
   assert.strictEqual(Lute.Version, "1.7.6");
 
   const lute = createVditorLute();

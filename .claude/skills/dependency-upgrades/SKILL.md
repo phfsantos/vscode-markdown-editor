@@ -46,8 +46,9 @@ its Holds and Vditor 4 audit sections say what is blocked and why.
   (Vditor ≥ 3.11.3 otherwise injects a title into untitled callouts on save).
 - **The editor syncs the Markdown Vditor passes to `input()`**, and must not
   reserialize there (`test/media-sync-invariants.test.ts`). Vditor 4's
-  `getMarkdown` turns U+00A0 into spaces before that callback;
-  `test/vditor-input-nbsp.browser.test.ts` guards it.
+  `getMarkdown` turns U+00A0 into spaces before that callback, so the editor
+  syncs `nbspPreserver.restore(value)` (`packages/media/src/nbsp-preservation.ts`);
+  `test/vditor-input-nbsp.browser.test.ts` guards it in real Vditor.
 - **Find what Vditor internals we touch with the script, not grep**:
   `node scripts/vditor-inventory.mjs <old-pkg-dir> <new-pkg-dir> --json <out>`
   on unpacked `npm pack vditor@<v>` tarballs (AST + type checker; compares

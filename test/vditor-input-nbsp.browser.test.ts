@@ -1,7 +1,9 @@
 /**
  * The editor syncs the Markdown Vditor passes to its `input` callback (never a
  * reserialization, see media-sync-invariants.test.ts). An edit anywhere must
- * not rewrite authored U+00A0 elsewhere in the document.
+ * not rewrite authored U+00A0 elsewhere in the document. Vditor 4 converts
+ * U+00A0 to spaces in getMarkdown(); init-vditor.ts installs NbspPreserver on
+ * the editor's Lute and passes the callback value through restore(), as here.
  */
 import { afterEach, expect, test } from "vitest";
 import Vditor from "vditor";
@@ -9,6 +11,7 @@ import "vditor/dist/index.css";
 import "vditor/dist/js/i18n/en_US.js";
 import "vditor/dist/js/lute/lute.min.js";
 import { dispatchVditorInput } from "../packages/media/src/content-sync";
+import { NbspPreserver } from "../packages/media/src/nbsp-preservation";
 import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "../packages/media/src/vditor-markdown-options";
 
 let editor: Vditor | undefined;
@@ -34,6 +37,7 @@ test("an IR edit keeps authored non-breaking spaces in the synced Markdown", asy
   host = document.createElement("div");
   document.body.appendChild(host);
   let resolveInput: ((markdown: string) => void) | undefined;
+  const preserver = new NbspPreserver();
   await new Promise<void>((resolve) => {
     editor = new Vditor(host!, {
       after: resolve,
@@ -44,7 +48,7 @@ test("an IR edit keeps authored non-breaking spaces in the synced Markdown", asy
       toolbar: [],
       undoDelay: 0,
       value: "Price: 100 EUR\n\nEdit me\n",
-      input: (markdown: string) => resolveInput?.(markdown),
+      input: (markdown: string) => resolveInput?.(preserver.restore(markdown)),
       preview: {
         hljs: { enable: false },
         math: { ...VDITOR_MATH_OPTIONS },
@@ -54,6 +58,7 @@ test("an IR edit keeps authored non-breaking spaces in the synced Markdown", asy
     });
   });
 
+  preserver.install(editor!.vditor.lute);
   const paragraph = [...editor!.vditor.ir.element.querySelectorAll("p")].find((p) => p.textContent === "Edit me");
   expect(paragraph).toBeDefined();
   const text = paragraph!.firstChild as Text;

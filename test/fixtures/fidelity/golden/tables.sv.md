@@ -7,4 +7,3 @@
 | | empty first | 333 |
 
 Text after the table.
-

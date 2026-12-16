@@ -32,7 +32,7 @@ the saved document and the baseline for later edits.
 - Input-time renderer maintenance targets affected custom-block preview nodes;
   it does not replace the whole Vditor value.
 
-The supported editor parser is pinned to Vditor `3.11.3` (Lute callout parsing
+The supported editor parser is pinned to Vditor `4.0.1` (Lute callout parsing
 is disabled so callouts round-trip as plain blockquotes), whose bundled Lute
 version is `1.7.6`. The compatibility tests exercise the real Lute
 Markdown-to-IR-to-Markdown conversion before and after SVG replaces rendered

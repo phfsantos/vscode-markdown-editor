@@ -99,6 +99,21 @@ describe('webview synchronization ownership', () => {
     expect(calls).toContain('synchronizeVditorInput');
     expect(calls).not.toContain('getValue');
     expect(calls).not.toContain('setValue');
+    // Vditor 4 turns U+00A0 into spaces before this callback; the synced value
+    // goes through NbspPreserver.restore (no reserialization).
+    expect(calls).toContain('restore');
+  });
+
+  test('the editor installs the NBSP preserver on its Lute instance', () => {
+    const source = parse(path.join(mediaSource, 'init-vditor.ts'));
+    const installs: string[] = [];
+    visitAll(source, (node) => {
+      if (ts.isCallExpression(node) && calledName(node) === 'install' && node.getText().includes('nbspPreserver')) {
+        installs.push(node.getText());
+      }
+    });
+    expect(installs).toHaveLength(1);
+    expect(installs[0]).toMatch(/\.lute\b/);
   });
 
   test('find and replace re-enters the input callback instead of reading the DOM', () => {

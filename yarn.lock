@@ -2871,10 +2871,10 @@ use-sync-external-store@^1.2.2, use-sync-external-store@^1.4.0:
   resolved "https://registry.yarnpkg.com/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz#6dcb66ef569e02f186af6b3d575f414ce746e18f"
   integrity sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==
 
-vditor@3.11.3:
-  version "3.11.3"
-  resolved "https://registry.yarnpkg.com/vditor/-/vditor-3.11.3.tgz#79706b5ed0e00fca65554975909eb0d65aeb1c5a"
-  integrity sha512-9SXqM81fFbQJoOiRIxYj7TJmIhh1nfNyZ4fpAlicL+zc4DvGKhfppIhlVN0rN/Ks3uthjy8VaQqh2Dw1HTXUCA==
+vditor@4.0.1:
+  version "4.0.1"
+  resolved "https://registry.yarnpkg.com/vditor/-/vditor-4.0.1.tgz#0ba2959c70391ad21e18f1f3d65f108bee92f2cb"
+  integrity sha512-CyajvPNE8fjCgEAzAaSxVEEWwQMJ5FTIVkNn3k+5IRaldqGwPRr8Dx2QLALHGCby8L/AJ6pQXjXiSPUGhHGmDw==
   dependencies:
     diff-match-patch "^1.0.5"
 

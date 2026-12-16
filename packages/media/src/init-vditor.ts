@@ -14,6 +14,7 @@ import {
 } from "./utils";
 import { generateVditorCustomRenders } from "./renderers";
 import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "./vditor-markdown-options";
+import { NbspPreserver } from "./nbsp-preservation";
 import { DiagnosticVisualizer } from "./diagnostic-visualizer";
 import { VSCodeWebviewIntegrator } from "./vscode-integrator";
 import { CursorManager } from "./cursor-manager";
@@ -121,6 +122,7 @@ export function processAfterRender() {
 }
 
 export function initVditor(msg) {
+  const nbspPreserver = new NbspPreserver();
   inlineSuggestionController.initialize((window as any).vscode);
   const contentSync = initializeWebviewContentSync(
     (message) => vscode?.postMessage(message),
@@ -568,6 +570,11 @@ export function initVditor(msg) {
     },
     ...defaultOptions,
     after() {
+      // Vditor 4 strips U+00A0 before the input callback; keep authored NBSPs.
+      if (window.vditor?.vditor?.lute) {
+        nbspPreserver.install(window.vditor.vditor.lute);
+      }
+
       // Set up read-only warning tooltips if in read-only mode
       if (state.isReadOnly) {
         setupReadOnlyWarnings();
@@ -795,8 +802,9 @@ export function initVditor(msg) {
         });
       }
 
-      inlineSuggestionController.handleEditorInput({ content: value });
-      synchronizeVditorInput(contentSync, value);
+      const markdown = nbspPreserver.restore(value);
+      inlineSuggestionController.handleEditorInput({ content: markdown });
+      synchronizeVditorInput(contentSync, markdown);
 
       // Refresh only custom-renderer nodes whose copy controls were regenerated.
       // Replacing the whole editor value here can serialize a partial IR DOM.

@@ -11,4 +11,3 @@ if (a < b && b > c) { return `<${tag}>`; }
 ```
 
 Inline `<b>not bold</b>` and a real <kbd>Ctrl</kbd> key.
-

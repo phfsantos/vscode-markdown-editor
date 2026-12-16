@@ -1,9 +1,9 @@
 # Non-breaking spaces
 
-A non-breaking space between words.
+A non-breaking space between words.
 
-Trailing  two NBSPs and a   run.
+Trailing  two NBSPs and a   run.
 
-| Cell A | B |
+| Cell A | B |
 | ------- | - |
-| x y    | z |
+| x y    | z |

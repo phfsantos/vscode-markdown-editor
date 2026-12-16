@@ -9,4 +9,3 @@ Second line of the same paragraph.
 ```js
 console.log("crlf");
 ```
-
