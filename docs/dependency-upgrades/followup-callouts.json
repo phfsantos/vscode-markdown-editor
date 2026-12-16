@@ -1,0 +1,41 @@
+{
+  "label": "followup-callouts",
+  "commit": "9b541b3",
+  "dirty": false,
+  "node": "v22.22.3",
+  "date": "2026-12-16T23:01:49.567Z",
+  "logs": "/private/tmp/md-gates-followup-callouts",
+  "gates": {
+    "lint": {
+      "command": "yarn lint",
+      "exitCode": 0,
+      "seconds": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "check-types": {
+      "command": "yarn check-types",
+      "exitCode": 0,
+      "seconds": 11,
+      "errors": 0
+    },
+    "test": {
+      "command": "yarn test",
+      "exitCode": 0,
+      "seconds": 27,
+      "runs": 3,
+      "passed": 914,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test:browser": {
+      "command": "yarn test:browser",
+      "exitCode": 0,
+      "seconds": 7,
+      "runs": 1,
+      "passed": 254,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}
