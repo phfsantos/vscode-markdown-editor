@@ -24,6 +24,7 @@ esbuild.js
 vitest.config.ts
 coverage/
 .eslint
+eslint.config.mjs
 *.log
 *.map
 *.vsix
