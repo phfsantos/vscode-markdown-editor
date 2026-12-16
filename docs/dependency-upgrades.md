@@ -71,6 +71,21 @@ listed under [Golden changes](#golden-changes).
 | 6d — @testing-library in media | `f964897` (stays) | @testing-library/dom 7.31.2 and @testing-library/user-event 13.5.0 remain media runtime dependencies | same | same | 0 | esbuild metafile ([`wave6-testing-library-metafile.json`](dependency-upgrades/wave6-testing-library-metafile.json)): both ship in out/media/main.js — 71 modules, 82,810 B — imported by utils.ts and fix-table-ir.ts (`user-event/dist/keyboard`). Condition for moving them out is not met. |
 | 4c — Vditor major | `d38a522` | vditor 3.11.3→4.0.1 (stable; no `-alpha` in yarn.lock; bundled Lute still 1.7.6). Landed after waves 5–6 because the NBSP break needed a user decision. | `--base 64070c4`: 0 downgrades | all exit 0; test 906/906 (+7: NbspPreserver unit cases + sync invariants), browser 215/215 (+2 GHSA-x2mx-f527-mxr9 cases), UI 10/10 + diff 14/14 — [`wave4c.json`](dependency-upgrades/wave4c.json) | vs wave 6a: VSIX +5,107 B; out/media −12,179; out/media/main.js −5,117 | Audit breaks fixed test-first: A1 NBSP via `NbspPreserver` (preserve chosen by the user), A4 XSS regression test, A5 `inlineMath: true` pinned. 10 SV/WYSIWYG goldens changed, each justified under Golden changes; no IR (shipped) golden changed. Pinned-version assertions updated in vditor-synchronization.browser.test.ts and vditor-custom-block-roundtrip.test.ts. |
 
+## Final tree vs baseline
+
+[`final.json`](dependency-upgrades/final.json) — all gates rerun fresh on the final commit; `yarn deps:check --base 64070c4` exits 0.
+
+| Gate | Baseline (`64070c4`) | Final |
+| --- | --- | --- |
+| lint | 0 errors, 0 warnings (ESLint 8) | 0 errors, 0 warnings (ESLint 9, same 63 rules + ban-types successors) |
+| check-types | 0 errors (TS 5.3.3) | 0 errors (TS 5.9.3) |
+| test | 895 passed | 906 passed |
+| test:browser | 211 passed | 215 passed |
+| test:ui:release | release 10/10, diff 14/14 | release 10/10, diff 14/14 |
+| VSIX | 7,462,090 B | 7,768,612 B (+306,522: Vditor 3.11.3/4 dist assets, React 19 widget bundle) |
+| out/media/main.js | 1,995,451 | 2,001,709 |
+| out/widgets/index.js (shipped) | 915,070 (wave 3) | 1,281,695 |
+
 ## Vditor 4 impact audit (3.11.3 → 4.0.1)
 
 Inventory: `node scripts/vditor-inventory.mjs <3.11.3 pkg> <4.0.1 pkg> --json docs/dependency-upgrades/vditor-inventory-3.11.3-4.0.1.json`
