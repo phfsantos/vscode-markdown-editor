@@ -336,7 +336,7 @@ export function myersChanges(left: readonly string[], right: readonly string[]):
 
   const max = Math.min(n + m, MYERS_MAX_EDITS);
   const offset = max;
-  let v = new Int32Array(2 * max + 2);
+  let v: Int32Array = new Int32Array(2 * max + 2);
   const trace: Int32Array[] = [];
   let found = -1;
   for (let d = 0; d <= max && found < 0; d++) {

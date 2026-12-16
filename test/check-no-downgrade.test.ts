@@ -47,6 +47,18 @@ describe("findDowngrades", () => {
     expect(findDowngrades(base, head)).toEqual([]);
   });
 
+  test("removing the only higher copy while the remaining selectors are unchanged is not a downgrade", () => {
+    const base = parseYarnLock(lock({ 'supports-color@^7.1.0': "7.2.0", 'supports-color@^8.0.0': "8.1.1" }));
+    const head = parseYarnLock(lock({ 'supports-color@^7.1.0': "7.2.0" }));
+    expect(findDowngrades(base, head)).toEqual([]);
+  });
+
+  test("a new consumer of an older major is not a downgrade", () => {
+    const base = parseYarnLock(lock({ 'foo@^2.0.0': "2.1.0" }));
+    const head = parseYarnLock(lock({ 'foo@^2.0.0': "2.1.0", 'foo@^1.0.0': "1.9.0" }));
+    expect(findDowngrades(base, head)).toEqual([]);
+  });
+
   test("an upgrade, a new package and a removed package are not downgrades", () => {
     const base = parseYarnLock(lock({ 'lodash@^4.17.0': "4.17.20", 'left-pad@^1.0.0': "1.3.0" }));
     const head = parseYarnLock(lock({ 'lodash@^4.17.0': "4.17.21", 'date-fns@^4.0.0': "4.1.0" }));

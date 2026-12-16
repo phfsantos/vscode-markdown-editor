@@ -9,8 +9,8 @@
   },
   "browserslist": "> 0%",
   "devDependencies": {
-    "@types/node": "^14.14.41",
-    "typescript": "5.3.3"
+    "@types/node": "^22.20.8",
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "@babel/runtime-corejs3": "^7.13.17",
@@ -19,7 +19,7 @@
     "@testing-library/dom": "^7.30.4",
     "@testing-library/user-event": "^13.1.5",
     "date-fns": "^2.21.1",
-    "esbuild": "0.27.4",
+    "esbuild": "0.28.2",
     "jquery": "^3.6.0",
     "jquery-confirm": "^3.3.4",
     "lit": "^3.0.0",

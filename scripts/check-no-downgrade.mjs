@@ -68,8 +68,10 @@ function highestByPackage(lock) {
 /**
  * Downgrades between two parsed lockfiles:
  * - kind "range": a selector in both whose resolved version went down;
- * - kind "package": a package still present whose highest resolved version went
- *   down (catches an edited range such as a pin moved to an older release).
+ * - kind "package": an edited range — a package that lost selectors and gained
+ *   new ones, where the highest new selector resolves lower than the highest
+ *   removed one (a pin moved to an older release). Dropping a copy without a
+ *   replacement, or a new consumer of an older major, is not a downgrade.
  */
 export function findDowngrades(base, head) {
   const downgrades = [];
@@ -81,9 +83,10 @@ export function findDowngrades(base, head) {
       reported.add(packageName(selector));
     }
   }
-  const headHighest = highestByPackage(head);
-  for (const [name, from] of highestByPackage(base)) {
-    const to = headHighest.get(name);
+  const removed = highestByPackage(new Map([...base].filter(([selector]) => !head.has(selector))));
+  const added = highestByPackage(new Map([...head].filter(([selector]) => !base.has(selector))));
+  for (const [name, from] of removed) {
+    const to = added.get(name);
     if (to !== undefined && !reported.has(name) && compareVersions(to, from) < 0) {
       downgrades.push({ selector: name, from, to, kind: "package" });
     }
