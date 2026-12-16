@@ -21,6 +21,7 @@ import "vditor/dist/index.css";
 import "vditor/dist/js/i18n/en_US.js";
 import "vditor/dist/js/lute/lute.min.js";
 import { getValue as getSavedIrValue } from "../packages/media/src/save-cleaning";
+import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "../packages/media/src/vditor-markdown-options";
 
 declare const __FIDELITY_UPDATE__: boolean;
 
@@ -76,16 +77,13 @@ async function roundTrip(markdown: string, mode: Mode): Promise<string> {
       toolbar: [],
       undoDelay: 0,
       value: markdown,
-      // Lute-affecting options mirror packages/media/src/init-vditor.ts.
+      // The shipped Lute-affecting options (shared with init-vditor.ts).
       preview: {
         hljs: { enable: false },
-        math: { inlineDigit: true },
+        math: { ...VDITOR_MATH_OPTIONS },
         markdown: {
-          mark: true,
-          fixTermTypo: false,
-          linkify: false,
-          autoSpace: false,
-          paragraphBeginningSpace: false,
+          ...VDITOR_MARKDOWN_OPTIONS,
+          // Render-only: keep the browser offline; does not affect getValue().
           codeBlockPreview: false,
           mathBlockPreview: false,
         },

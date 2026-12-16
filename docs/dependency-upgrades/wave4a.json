@@ -1,0 +1,68 @@
+{
+  "label": "wave4a",
+  "commit": "9d06e96",
+  "dirty": true,
+  "node": "v22.22.3",
+  "date": "2026-12-16T20:22:46.267Z",
+  "logs": "/private/tmp/md-gates-wave4a",
+  "gates": {
+    "lint": {
+      "command": "yarn lint",
+      "exitCode": 0,
+      "seconds": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "check-types": {
+      "command": "yarn check-types",
+      "exitCode": 0,
+      "seconds": 12,
+      "errors": 0
+    },
+    "test": {
+      "command": "yarn test",
+      "exitCode": 0,
+      "seconds": 28,
+      "runs": 3,
+      "passed": 897,
+      "failed": 0,
+      "skipped": 0,
+      "note": "rerun 2026-12-16T20:26:53.859Z at 9d06e96+fix after the first run failed only on the pinned-version assertion in test/vditor-custom-block-roundtrip.test.ts"
+    },
+    "test:browser": {
+      "command": "yarn test:browser",
+      "exitCode": 0,
+      "seconds": 8,
+      "runs": 1,
+      "passed": 211,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package": {
+      "command": "yarn package && vsce@4.1.1 package --no-dependencies",
+      "exitCode": 0,
+      "seconds": 118,
+      "bytes": {
+        "vsix": 7710076,
+        "dist/extension.js": 1776872,
+        "out/media/main.js": 2010886,
+        "out/media": 30857153,
+        "out/widgets": 4882175
+      }
+    },
+    "test:ui:release": {
+      "command": "MARKDOWN_UI_VSIX=<vsix> yarn test:ui:release",
+      "exitCode": 0,
+      "seconds": 68,
+      "evidence": "/private/tmp/md-release-yV8Qqz",
+      "release": {
+        "tests": 10,
+        "failures": 0
+      },
+      "diff": {
+        "tests": 14,
+        "failures": 0
+      }
+    }
+  }
+}

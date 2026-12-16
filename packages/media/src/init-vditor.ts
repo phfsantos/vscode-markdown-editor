@@ -13,6 +13,7 @@ import {
   getValue,
 } from "./utils";
 import { generateVditorCustomRenders } from "./renderers";
+import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "./vditor-markdown-options";
 import { DiagnosticVisualizer } from "./diagnostic-visualizer";
 import { VSCodeWebviewIntegrator } from "./vscode-integrator";
 import { CursorManager } from "./cursor-manager";
@@ -200,16 +201,8 @@ export function initVditor(msg) {
     // Vditor will append paths like /js/icons/ant.js to this base
     cdn: msg.cdnBaseUri || "",
     preview: {
-      math: {
-        inlineDigit: true,
-      },
-      markdown: {
-        mark: true,
-        fixTermTypo: false, // Disable automatic typo fixing
-        linkify: false, // Disable automatic link detection
-        autoSpace: false, // Disable automatic space correction
-        paragraphBeginningSpace: false, // Disable space insertion at paragraph beginning
-      },
+      math: { ...VDITOR_MATH_OPTIONS },
+      markdown: { ...VDITOR_MARKDOWN_OPTIONS },
       hljs: {
         // Extend default Vditor languages with our custom renderers
         // Default includes: mermaid, echarts, mindmap, plantuml, abc, graphviz, flowchart, etc.

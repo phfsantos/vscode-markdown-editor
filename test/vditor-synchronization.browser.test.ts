@@ -202,7 +202,7 @@ describe.each([
     });
 
     await ready;
-    expect(editor!.version).toBe("3.11.2");
+    expect(editor!.version).toBe("3.11.3");
     expect(editor!.getCurrentMode()).toBe("ir");
 
     let sourceMarker = editor!.vditor.ir.element.querySelector<HTMLElement>(
