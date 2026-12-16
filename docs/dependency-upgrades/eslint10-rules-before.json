@@ -1,0 +1,824 @@
+{
+  "eslint": "9.39.5",
+  "file": "src/extension.ts",
+  "enabled": {
+    "@typescript-eslint/ban-ts-comment": [
+      2
+    ],
+    "@typescript-eslint/no-array-constructor": [
+      2
+    ],
+    "@typescript-eslint/no-duplicate-enum-values": [
+      2
+    ],
+    "@typescript-eslint/no-empty-object-type": [
+      2
+    ],
+    "@typescript-eslint/no-extra-non-null-assertion": [
+      2
+    ],
+    "@typescript-eslint/no-loss-of-precision": [
+      2
+    ],
+    "@typescript-eslint/no-misused-new": [
+      2
+    ],
+    "@typescript-eslint/no-namespace": [
+      2
+    ],
+    "@typescript-eslint/no-non-null-asserted-optional-chain": [
+      2
+    ],
+    "@typescript-eslint/no-this-alias": [
+      2
+    ],
+    "@typescript-eslint/no-unnecessary-type-constraint": [
+      2
+    ],
+    "@typescript-eslint/no-unsafe-declaration-merging": [
+      2
+    ],
+    "@typescript-eslint/no-unsafe-function-type": [
+      2
+    ],
+    "@typescript-eslint/no-unused-vars": [
+      2,
+      {
+        "args": "none",
+        "varsIgnorePattern": "^_",
+        "caughtErrors": "none"
+      }
+    ],
+    "@typescript-eslint/no-var-requires": [
+      2
+    ],
+    "@typescript-eslint/no-wrapper-object-types": [
+      2
+    ],
+    "@typescript-eslint/prefer-as-const": [
+      2
+    ],
+    "@typescript-eslint/triple-slash-reference": [
+      2
+    ],
+    "for-direction": [
+      2
+    ],
+    "no-async-promise-executor": [
+      2
+    ],
+    "no-case-declarations": [
+      2
+    ],
+    "no-class-assign": [
+      2
+    ],
+    "no-compare-neg-zero": [
+      2
+    ],
+    "no-cond-assign": [
+      2,
+      "except-parens"
+    ],
+    "no-constant-condition": [
+      2,
+      {
+        "checkLoops": "all"
+      }
+    ],
+    "no-control-regex": [
+      2
+    ],
+    "no-debugger": [
+      2
+    ],
+    "no-delete-var": [
+      2
+    ],
+    "no-dupe-else-if": [
+      2
+    ],
+    "no-duplicate-case": [
+      2
+    ],
+    "no-empty": [
+      2,
+      {
+        "allowEmptyCatch": false
+      }
+    ],
+    "no-empty-character-class": [
+      2
+    ],
+    "no-empty-pattern": [
+      2,
+      {
+        "allowObjectPatternsAsParameters": false
+      }
+    ],
+    "no-ex-assign": [
+      2
+    ],
+    "no-extra-boolean-cast": [
+      2,
+      {}
+    ],
+    "no-extra-semi": [
+      2
+    ],
+    "no-fallthrough": [
+      2,
+      {
+        "allowEmptyCase": false,
+        "reportUnusedFallthroughComment": false
+      }
+    ],
+    "no-global-assign": [
+      2,
+      {
+        "exceptions": []
+      }
+    ],
+    "no-inner-declarations": [
+      2,
+      "functions",
+      {
+        "blockScopedFunctions": "disallow"
+      }
+    ],
+    "no-invalid-regexp": [
+      2,
+      {}
+    ],
+    "no-irregular-whitespace": [
+      2,
+      {
+        "skipComments": false,
+        "skipJSXText": false,
+        "skipRegExps": false,
+        "skipStrings": true,
+        "skipTemplates": false
+      }
+    ],
+    "no-misleading-character-class": [
+      2,
+      {
+        "allowEscape": false
+      }
+    ],
+    "no-mixed-spaces-and-tabs": [
+      2
+    ],
+    "no-nonoctal-decimal-escape": [
+      2
+    ],
+    "no-octal": [
+      2
+    ],
+    "no-prototype-builtins": [
+      2
+    ],
+    "no-regex-spaces": [
+      2
+    ],
+    "no-self-assign": [
+      2,
+      {
+        "props": true
+      }
+    ],
+    "no-shadow-restricted-names": [
+      2,
+      {
+        "reportGlobalThis": false
+      }
+    ],
+    "no-sparse-arrays": [
+      2
+    ],
+    "no-unexpected-multiline": [
+      2
+    ],
+    "no-unsafe-finally": [
+      2
+    ],
+    "no-unsafe-optional-chaining": [
+      2,
+      {
+        "disallowArithmeticOperators": false
+      }
+    ],
+    "no-unused-labels": [
+      2
+    ],
+    "no-useless-backreference": [
+      2
+    ],
+    "no-useless-catch": [
+      2
+    ],
+    "no-useless-escape": [
+      2,
+      {
+        "allowRegexCharacters": []
+      }
+    ],
+    "no-var": [
+      2
+    ],
+    "no-with": [
+      2
+    ],
+    "prefer-const": [
+      2,
+      {
+        "destructuring": "any",
+        "ignoreReadBeforeAssign": false
+      }
+    ],
+    "prefer-rest-params": [
+      2
+    ],
+    "prefer-spread": [
+      2
+    ],
+    "require-yield": [
+      2
+    ],
+    "use-isnan": [
+      2,
+      {
+        "enforceForIndexOf": false,
+        "enforceForSwitchCase": true
+      }
+    ],
+    "valid-typeof": [
+      2,
+      {
+        "requireStringLiterals": false
+      }
+    ]
+  },
+  "coreRuleMeta": {
+    "for-direction": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-async-promise-executor": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-case-declarations": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-class-assign": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-compare-neg-zero": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-cond-assign": {
+      "defaultOptions": [
+        "except-parens"
+      ],
+      "schema": [
+        {
+          "enum": [
+            "except-parens",
+            "always"
+          ]
+        }
+      ],
+      "deprecated": false
+    },
+    "no-constant-condition": {
+      "defaultOptions": [
+        {
+          "checkLoops": "allExceptWhileTrue"
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "checkLoops": {
+              "enum": [
+                "all",
+                "allExceptWhileTrue",
+                "none",
+                true,
+                false
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-control-regex": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-debugger": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-delete-var": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-dupe-else-if": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-duplicate-case": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-empty": {
+      "defaultOptions": [
+        {
+          "allowEmptyCatch": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "allowEmptyCatch": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-empty-character-class": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-empty-pattern": {
+      "defaultOptions": [
+        {
+          "allowObjectPatternsAsParameters": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "allowObjectPatternsAsParameters": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-ex-assign": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-extra-boolean-cast": {
+      "defaultOptions": [
+        {}
+      ],
+      "schema": [
+        {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "enforceForInnerExpressions": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "enforceForLogicalOperands": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      ],
+      "deprecated": false
+    },
+    "no-extra-semi": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": true
+    },
+    "no-fallthrough": {
+      "defaultOptions": [
+        {
+          "allowEmptyCase": false,
+          "reportUnusedFallthroughComment": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "commentPattern": {
+              "type": "string"
+            },
+            "allowEmptyCase": {
+              "type": "boolean"
+            },
+            "reportUnusedFallthroughComment": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-global-assign": {
+      "defaultOptions": [
+        {
+          "exceptions": []
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-inner-declarations": {
+      "defaultOptions": [
+        "functions",
+        {
+          "blockScopedFunctions": "allow"
+        }
+      ],
+      "schema": [
+        {
+          "enum": [
+            "functions",
+            "both"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "blockScopedFunctions": {
+              "enum": [
+                "allow",
+                "disallow"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-invalid-regexp": {
+      "defaultOptions": [
+        {}
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "allowConstructorFlags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-irregular-whitespace": {
+      "defaultOptions": [
+        {
+          "skipComments": false,
+          "skipJSXText": false,
+          "skipRegExps": false,
+          "skipStrings": true,
+          "skipTemplates": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "skipComments": {
+              "type": "boolean"
+            },
+            "skipStrings": {
+              "type": "boolean"
+            },
+            "skipTemplates": {
+              "type": "boolean"
+            },
+            "skipRegExps": {
+              "type": "boolean"
+            },
+            "skipJSXText": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-misleading-character-class": {
+      "defaultOptions": [
+        {
+          "allowEscape": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "allowEscape": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-mixed-spaces-and-tabs": {
+      "defaultOptions": null,
+      "schema": [
+        {
+          "enum": [
+            "smart-tabs",
+            true,
+            false
+          ]
+        }
+      ],
+      "deprecated": true
+    },
+    "no-nonoctal-decimal-escape": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-octal": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-prototype-builtins": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-regex-spaces": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-self-assign": {
+      "defaultOptions": [
+        {
+          "props": true
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-shadow-restricted-names": {
+      "defaultOptions": [
+        {
+          "reportGlobalThis": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "reportGlobalThis": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-sparse-arrays": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-unexpected-multiline": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-unsafe-finally": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-unsafe-optional-chaining": {
+      "defaultOptions": [
+        {
+          "disallowArithmeticOperators": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "disallowArithmeticOperators": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-unused-labels": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-useless-backreference": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-useless-catch": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-useless-escape": {
+      "defaultOptions": [
+        {
+          "allowRegexCharacters": []
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "allowRegexCharacters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "no-var": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "no-with": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "prefer-const": {
+      "defaultOptions": [
+        {
+          "destructuring": "any",
+          "ignoreReadBeforeAssign": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "destructuring": {
+              "enum": [
+                "any",
+                "all"
+              ]
+            },
+            "ignoreReadBeforeAssign": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "prefer-rest-params": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "prefer-spread": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "require-yield": {
+      "defaultOptions": null,
+      "schema": [],
+      "deprecated": false
+    },
+    "use-isnan": {
+      "defaultOptions": [
+        {
+          "enforceForIndexOf": false,
+          "enforceForSwitchCase": true
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "enforceForSwitchCase": {
+              "type": "boolean"
+            },
+            "enforceForIndexOf": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    },
+    "valid-typeof": {
+      "defaultOptions": [
+        {
+          "requireStringLiterals": false
+        }
+      ],
+      "schema": [
+        {
+          "type": "object",
+          "properties": {
+            "requireStringLiterals": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "deprecated": false
+    }
+  }
+}

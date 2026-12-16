@@ -1,9 +1,10 @@
-// ESLint 9 flat config. The rule list is the exact set that was enabled under
+// ESLint flat config (ESLint 10; written for 9). The rule list is the exact set that was enabled under
 // ESLint 8 + typescript-eslint 7 (eslint:recommended + plugin:@typescript-eslint/recommended
 // + the old .eslintrc.js overrides), resolved with --print-config and recorded in
 // docs/dependency-upgrades/eslint-rules-before.json. It is listed explicitly so a
 // preset change can never add or drop a rule silently. Only change: typescript-eslint 8
-// removed ban-types; its three documented replacements take its place.
+// removed ban-types; its three documented replacements take its place. Rule defaults
+// that later ESLint majors changed are pinned back, each with a comment.
 import tsParser from "@typescript-eslint/parser";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 
@@ -65,7 +66,8 @@ export default [
       "no-prototype-builtins": "error",
       "no-regex-spaces": "error",
       "no-self-assign": "error",
-      "no-shadow-restricted-names": "error",
+      // ESLint 10 also reports shadowing globalThis by default; ESLint 8/9 did not.
+      "no-shadow-restricted-names": ["error", { reportGlobalThis: false }],
       "no-sparse-arrays": "error",
       "no-unexpected-multiline": "error",
       "no-unsafe-finally": "error",
