@@ -1,4 +1,4 @@
-import { task, desc, option, fs, setGlobalOptions, exec, spawn } from 'foy'
+import { task, desc, option, fs, setGlobalOptions, exec } from 'foy'
 import assert from 'assert'
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
@@ -36,7 +36,7 @@ task('watch', async (ctx) => {
     ctx.exec('yarn watch:types'),
     ctx.exec('yarn watch:extension'),
     ctx.cd('./packages/media').exec('yarn start'),
-    spawn('npm', ['run', 'dev'], { cwd: './packages/widgets', stdio: 'inherit' }),
+    exec('npm run dev', { cwd: './packages/widgets', stdio: 'inherit' }),
   ])
 })
 
@@ -53,6 +53,6 @@ task('build', async (ctx) => {
   await ctx.exec('yarn build:core')
   await ctx.exec('yarn build:extension')
   await ctx.cd('./packages/media').exec('yarn build')
-  await spawn('npm', ['run', 'build'], { cwd: './packages/widgets', stdio: 'inherit' })
+  await exec('npm run build', { cwd: './packages/widgets', stdio: 'inherit' })
   assertBuildArtifacts()
 })
