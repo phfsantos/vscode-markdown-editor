@@ -23,7 +23,7 @@ Commit `0abdc6b` on `deps/safe-upgrades` (cut from `diff-view-overhaul` at
 `72ca9b0`), Node v22.22.3, 2026-12-16. Evidence:
 [`baseline.json`](dependency-upgrades/baseline.json), `yarn outdated`:
 [`baseline-outdated.txt`](dependency-upgrades/baseline-outdated.txt); after all waves:
-[`final-outdated.txt`](dependency-upgrades/final-outdated.txt) — every row in it is listed under [Holds](#holds).
+[`final-outdated.txt`](dependency-upgrades/final-outdated.txt); after the follow-ups: [`followup-outdated.txt`](dependency-upgrades/followup-outdated.txt) — every row in it is listed under [Holds](#holds).
 
 | Gate | Command | Exit | Result |
 | --- | --- | --- | --- |
@@ -151,4 +151,4 @@ Every row carries its verdict in the JSON; the ones that matter:
 | @types/vscode | 1.95.0 | 1.150.0 | Follows `engines.vscode` (^1.95.0); raising either is a separate recorded decision (deps:check enforces it). |
 | @types/node (root, media) | 22.20.8 | 26.6.12 | Deliberately matches the Node major in .nvmrc and CI (22), per Wave 2. |
 | @vscode/codicons | 0.0.41 | 0.0.46-24 | `latest` is a prerelease; prereleases are excluded. |
-| vitest, @vitest/coverage-v8, @vitest/* | 4.1.10 | 4.1.12 in range (5.1.2 latest) | Wave 1 only: `@vitest/browser-playwright` is exact-pinned `4.1.10`; moving vitest alone split `@vitest/mocker` and the nested copy could not resolve nohoisted `vite` (test:browser startup `ERR_MODULE_NOT_FOUND`). Released in Wave 2 (lockstep move to 4.1.12). |
+| vitest, @vitest/coverage-v8, @vitest/* | — | — | Historical (Wave 1): held at 4.1.10 because the exact `@vitest/browser-playwright` pin split `@vitest/mocker`; released in Wave 2 (4.1.12) and moved to 5.1.2 in F6a. Not outdated. |

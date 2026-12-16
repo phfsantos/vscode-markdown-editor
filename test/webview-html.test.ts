@@ -51,4 +51,11 @@ describe("editor webview HTML", () => {
     expect(inline).toEqual([]);
   });
 
+  it("marks the preloaded Vditor icon bundle so Vditor does not re-inject it as an inline script", () => {
+    // After init Vditor calls addScriptSync(icons/<icon>.js, "vditorIconScript"),
+    // which injects the fetched code as inline script text unless an element
+    // with that id exists; the nonce CSP would block (and report) it.
+    const tag = (render().match(/<script\b[^>]*>/g) ?? []).find((t) => t.includes("/dist/js/icons/"));
+    expect(tag).toContain('id="vditorIconScript"');
+  });
 });

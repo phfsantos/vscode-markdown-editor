@@ -1,0 +1,9 @@
+Package          Current Wanted  Latest    Workspace                   Package Type    URL                                                                        
+@types/node      22.20.8 22.20.8 26.6.12   markdown-editor             devDependencies https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node  
+@types/node      22.20.8 22.20.8 26.6.12   @markdown-editor/media      devDependencies https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node  
+@types/vscode    1.95.0  1.95.0  1.150.0   markdown-editor             devDependencies https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/vscode
+@vscode/codicons 0.0.41  0.0.41  0.0.46-24 markdown-editor             dependencies    https://github.com/microsoft/vscode-codicons#readme                        
+typescript       5.9.3   5.9.3   7.0.2     markdown-editor             devDependencies https://www.typescriptlang.org/                                            
+typescript       5.9.3   5.9.3   7.0.2     @markdown-editor/core       devDependencies https://www.typescriptlang.org/                                            
+typescript       5.9.3   5.9.3   7.0.2     @markdown-editor/media      devDependencies https://www.typescriptlang.org/                                            
+typescript       5.9.3   5.9.3   7.0.2     @phfsantos/markdown-widgets devDependencies https://www.typescriptlang.org/                                            

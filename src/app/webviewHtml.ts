@@ -90,7 +90,9 @@ export function getHtmlForWebview(webview: vscode.Webview, ctx: WebviewHtmlConte
               <div id="app" style="height: 100vh; width: 100vw; margin: 0; padding: 0; overflow: hidden; position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
               <!-- Load Vditor dependencies first (i18n and icons) -->
               ${VditorDepsFiles.map(
-                (f) => `<script nonce="${nonce}" src="${f}"></script>`
+                // The icon bundle carries the id Vditor checks before re-loading
+                // it as inline script text (which the nonce CSP would block).
+                (f) => `<script nonce="${nonce}"${String(f).endsWith("/icons/ant.js") ? ' id="vditorIconScript"' : ""} src="${f}"></script>`
               ).join("\n")}
               <!-- Load widget system bundle -->
               <script nonce="${nonce}" src="${widgetBundleUri}"></script>
