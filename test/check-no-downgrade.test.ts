@@ -110,6 +110,19 @@ describe("findDowngrades", () => {
       { selector: "vditor", from: "4.0.1", to: "3.11.3", kind: "package" },
     ]);
   });
+  test("a direct range bump whose new version wants an older transitive copy still counts", () => {
+    const baseText = lock({
+      '"app-lib@^1.0.0"': ["1.2.0", { helper: "^3.0.0" }],
+      '"helper@^3.0.0"': "3.1.0",
+    });
+    const headText = lock({
+      '"app-lib@^2.0.0"': ["2.0.0", { helper: "^2.0.0" }],
+      '"helper@^2.0.0"': "2.9.0",
+    });
+    expect(findDowngrades(parseYarnLock(baseText), parseYarnLock(headText), parseYarnLockRequesters(baseText))).toEqual([
+      { selector: "helper", from: "3.1.0", to: "2.9.0", kind: "package" },
+    ]);
+  });
 });
 
 describe("compareVersions", () => {

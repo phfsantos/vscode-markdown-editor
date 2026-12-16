@@ -104,8 +104,8 @@ function highestByPackage(lock) {
  *   removed one (a pin moved to an older release). Dropping a copy without a
  *   replacement, or a new consumer of an older major, is not a downgrade.
  *   With `baseRequesters` (parseYarnLockRequesters of the base lockfile), a
- *   removed selector that was only requested by entries that are themselves
- *   gone (an orphaned transitive chain) is left out of that comparison.
+ *   removed selector left behind by a package that left the tree (an orphaned
+ *   transitive chain) is left out of that comparison.
  */
 export function findDowngrades(base, head, baseRequesters = new Map()) {
   const downgrades = [];
@@ -117,9 +117,21 @@ export function findDowngrades(base, head, baseRequesters = new Map()) {
       reported.add(packageName(selector));
     }
   }
+  // A removed selector is orphaned when every entry that requested it is gone
+  // and either its package left the tree or that entry was itself orphaned.
+  // A requester whose package is still present (e.g. a bumped direct range)
+  // keeps its old transitive selector in the comparison.
+  const headPackages = new Set([...head.keys()].map(packageName));
+  const memo = new Map();
   const orphaned = (selector) => {
+    if (memo.has(selector)) return memo.get(selector);
+    memo.set(selector, false); // cycles count as not orphaned
     const requestedBy = baseRequesters.get(selector);
-    return Boolean(requestedBy?.length) && requestedBy.every((entry) => entry.every((s) => !head.has(s)));
+    const result = Boolean(requestedBy?.length) && requestedBy.every((entry) =>
+      entry.every((s) => !head.has(s)) &&
+      (!headPackages.has(packageName(entry[0])) || entry.every((s) => orphaned(s))));
+    memo.set(selector, result);
+    return result;
   };
   const removed = highestByPackage(new Map([...base].filter(([selector]) => !head.has(selector) && !orphaned(selector))));
   const added = highestByPackage(new Map([...head].filter(([selector]) => !base.has(selector))));
