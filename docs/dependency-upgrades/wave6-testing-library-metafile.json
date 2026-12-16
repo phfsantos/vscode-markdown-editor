@@ -1,0 +1,13 @@
+{
+  "command": "cd packages/media && esbuild ./src/main.ts --bundle --minify --metafile=<file>",
+  "packages": [
+    "@testing-library/dom",
+    "@testing-library/user-event"
+  ],
+  "modulesInOutput": 71,
+  "bytesInOutput": 82810,
+  "shippedImporters": [
+    "src/utils.ts -> undefined",
+    "src/fix-table-ir.ts -> @testing-library/user-event/dist/keyboard"
+  ]
+}
