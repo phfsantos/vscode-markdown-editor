@@ -1,0 +1,32 @@
+{
+  "label": "followup-widget-deps-ui",
+  "commit": "985447a",
+  "dirty": true,
+  "node": "v22.22.3",
+  "date": "2026-12-16T22:09:55.762Z",
+  "logs": "/private/tmp/md-gates-followup-widget-deps-ui",
+  "gates": {
+    "package": {
+      "command": "reuse /private/tmp/claude-1133671539/widget.vsix",
+      "exitCode": 0,
+      "seconds": 0,
+      "bytes": {
+        "vsix": 7647204
+      }
+    },
+    "test:ui:release": {
+      "command": "MARKDOWN_UI_VSIX=<vsix> yarn test:ui:release",
+      "exitCode": 0,
+      "seconds": 69,
+      "evidence": "/private/tmp/md-release-NHTFNC",
+      "release": {
+        "tests": 10,
+        "failures": 0
+      },
+      "diff": {
+        "tests": 14,
+        "failures": 0
+      }
+    }
+  }
+}

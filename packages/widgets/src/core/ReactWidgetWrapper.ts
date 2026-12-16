@@ -1,5 +1,5 @@
 /**
- * ReactWidgetWrapper - Wraps React components as Web Components using @lit/react
+ * ReactWidgetWrapper - Wraps React components as Web Components (custom elements)
  * 
  * This utility creates a bridge between React components and Web Components,
  * allowing React widgets to be used as custom elements in the DOM.
