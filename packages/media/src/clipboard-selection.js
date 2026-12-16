@@ -48,7 +48,9 @@ function convertIRDomToMarkdown(vditor, html) {
   }
 
   try {
-    return converter.call(lute, html).trim();
+    // Drop Lute's surrounding newlines/spaces but keep authored U+00A0,
+    // which String#trim would also strip.
+    return converter.call(lute, html).replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
   } catch {
     return '';
   }

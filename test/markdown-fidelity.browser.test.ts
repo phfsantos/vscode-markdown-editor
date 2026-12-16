@@ -8,7 +8,7 @@
  * something to re-bless blindly.
  *
  * IR reads back through the shipped save path (save-cleaning getValue over the
- * IR DOM). The extension locks the editor to IR, so WYSIWYG and SV have no
+ * IR DOM, with the editor's installLuteSerializerFixes on the Lute instance). The extension locks the editor to IR, so WYSIWYG and SV have no
  * shipped save path; they read back through Vditor's own getValue().
  *
  * Goldens are (re)written only with FIDELITY_UPDATE=1 yarn test:browser
@@ -20,6 +20,7 @@ import Vditor from "vditor";
 import "vditor/dist/index.css";
 import "vditor/dist/js/i18n/en_US.js";
 import "vditor/dist/js/lute/lute.min.js";
+import { installLuteSerializerFixes } from "../packages/media/src/lute-serializer-fixes";
 import { getValue as getSavedIrValue } from "../packages/media/src/save-cleaning";
 import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "../packages/media/src/vditor-markdown-options";
 
@@ -92,6 +93,8 @@ async function roundTrip(markdown: string, mode: Mode): Promise<string> {
     });
   });
   editor = instance;
+  // The shipped Lute wiring (init-vditor.ts): serializer fixes on the instance's Lute.
+  installLuteSerializerFixes(instance.vditor.lute);
   expect(instance.getCurrentMode()).toBe(mode);
   return mode === "ir" ? getSavedIrValue(instance.vditor) : instance.getValue();
 }

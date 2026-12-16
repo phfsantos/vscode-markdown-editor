@@ -1,7 +1,7 @@
 # Fenced code with HTML-like text
 
 ```html
-<div class="note">literal <br/> and </br> & & <tag></div>
+<div class="note">literal <br/> and </br> & &amp; &lt;tag&gt;</div>
 <script>alert("not executed")</script>
 ```
 

@@ -15,6 +15,7 @@ import {
 import { generateVditorCustomRenders } from "./renderers";
 import { VDITOR_MARKDOWN_OPTIONS, VDITOR_MATH_OPTIONS } from "./vditor-markdown-options";
 import { NbspPreserver } from "./nbsp-preservation";
+import { installLuteSerializerFixes } from "./lute-serializer-fixes";
 import { DiagnosticVisualizer } from "./diagnostic-visualizer";
 import { VSCodeWebviewIntegrator } from "./vscode-integrator";
 import { CursorManager } from "./cursor-manager";
@@ -570,8 +571,12 @@ export function initVditor(msg) {
     },
     ...defaultOptions,
     after() {
-      // Vditor 4 strips U+00A0 before the input callback; keep authored NBSPs.
       if (window.vditor?.vditor?.lute) {
+        // Correct what Lute's serializer loses (code entities, table pipes,
+        // NBSP-only quotes); then Vditor 4 strips U+00A0 before the input
+        // callback, so keep authored NBSPs. Order matters: the preserver must
+        // see the corrected output.
+        installLuteSerializerFixes(window.vditor.vditor.lute);
         nbspPreserver.install(window.vditor.vditor.lute);
       }
 

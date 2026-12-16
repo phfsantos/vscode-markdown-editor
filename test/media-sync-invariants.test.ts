@@ -116,6 +116,25 @@ describe('webview synchronization ownership', () => {
     expect(installs[0]).toMatch(/\.lute\b/);
   });
 
+  test('the editor installs the Lute serializer fixes before the NBSP preserver', () => {
+    const source = parse(path.join(mediaSource, 'init-vditor.ts'));
+    const installs: Array<{ name: string; text: string; pos: number }> = [];
+    visitAll(source, (node) => {
+      if (!ts.isCallExpression(node)) return;
+      const name = calledName(node);
+      const text = node.getText();
+      if (name === 'installLuteSerializerFixes' || (name === 'install' && text.includes('nbspPreserver'))) {
+        installs.push({ name, text, pos: node.getStart() });
+      }
+    });
+    const fixes = installs.filter((call) => call.name === 'installLuteSerializerFixes');
+    const preserver = installs.find((call) => call.name === 'install');
+    expect(fixes).toHaveLength(1);
+    expect(fixes[0].text).toMatch(/\.lute\b/);
+    // The preserver must wrap the corrected serializer, so it is installed after.
+    expect(preserver && fixes[0].pos < preserver.pos).toBe(true);
+  });
+
   test('find and replace re-enters the input callback instead of reading the DOM', () => {
     const source = parse(path.join(mediaSource, 'find-replace.ts'));
     const updaters: ts.MethodDeclaration[] = [];
