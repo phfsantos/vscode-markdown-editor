@@ -2,10 +2,15 @@ import * as path from "node:path";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { build } from "esbuild";
+import { writeFile } from "node:fs/promises";
+
+const fidelityUpdate = process.env.FIDELITY_UPDATE === "1";
+const fidelityGoldenDir = path.resolve(__dirname, "test/fixtures/fidelity/golden");
 
 const clipboardSource = path.resolve(__dirname, "packages/media/src/clipboard-selection.js");
 
 export default defineConfig({
+  define: { __FIDELITY_UPDATE__: JSON.stringify(fidelityUpdate) },
   resolve: {
     alias: {
       vditor: path.resolve(__dirname, "packages/media/node_modules/vditor"),
@@ -36,6 +41,14 @@ export default defineConfig({
       headless: true,
       provider: playwright(),
       instances: [{ browser: "chromium" }],
+      commands: {
+        // Writes a fidelity golden; only honoured in an explicit FIDELITY_UPDATE=1 run.
+        async writeFidelityGolden(_context, file: string, content: string) {
+          if (!fidelityUpdate) throw new Error("writeFidelityGolden needs FIDELITY_UPDATE=1");
+          if (!/^[\w-]+\.(ir|wysiwyg|sv)\.md$/.test(file)) throw new Error(`invalid golden name ${file}`);
+          await writeFile(path.join(fidelityGoldenDir, file), content, "utf8");
+        },
+      },
     },
   },
 });
