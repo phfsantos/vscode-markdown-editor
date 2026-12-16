@@ -664,8 +664,8 @@
     "@types/vscode": "~1.95.0",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
-    "@vitest/browser-playwright": "4.1.12",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "cheerio": "^1.2.0",
     "dotenv": "^17.4.2",
     "esbuild": "0.28.2",
@@ -674,7 +674,8 @@
     "playwright": "^1.66.0",
     "ts-node": "^9.1.1",
     "typescript": "5.9.3",
-    "vitest": "^4.1.12"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@vscode/codicons": "^0.0.41",
