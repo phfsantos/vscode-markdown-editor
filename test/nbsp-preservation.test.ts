@@ -11,23 +11,23 @@ describe("NbspPreserver", () => {
   test("the wrapped serializer still returns Lute's output unchanged", () => {
     const lute = fakeLute();
     new NbspPreserver().install(lute);
-    expect(lute.VditorIRDOM2Md("a b")).toBe("a b");
-    expect(lute.calls).toEqual(["a b"]);
+    expect(lute.VditorIRDOM2Md("a\u00a0b")).toBe("a\u00a0b");
+    expect(lute.calls).toEqual(["a\u00a0b"]);
   });
 
   test("restores the NBSPs that Vditor 4 converted after serializing the same document", () => {
     const lute = fakeLute();
     const preserver = new NbspPreserver();
     preserver.install(lute);
-    lute.VditorIRDOM2Md("Price: 100\n");
-    expect(preserver.restore("Price: 100\n")).toBe("Price: 100\n");
+    lute.VditorIRDOM2Md("Price:\u00a0100\n");
+    expect(preserver.restore("Price: 100\n")).toBe("Price:\u00a0100\n");
   });
 
   test("keeps the callback value when the last serialization was of different content", () => {
     const lute = fakeLute();
     const preserver = new NbspPreserver();
     preserver.install(lute);
-    lute.VditorIRDOM2Md("copied selection");
+    lute.VditorIRDOM2Md("copied\u00a0selection");
     expect(preserver.restore("Whole document\n")).toBe("Whole document\n");
   });
 
@@ -35,8 +35,8 @@ describe("NbspPreserver", () => {
     const lute = fakeLute();
     const preserver = new NbspPreserver();
     preserver.install(lute);
-    lute.VditorIRDOM2Md("a b");
-    expect(preserver.restore("a b")).toBe("a b");
+    lute.VditorIRDOM2Md("a\u00a0b");
+    expect(preserver.restore("a b")).toBe("a\u00a0b");
     expect(preserver.restore("a b")).toBe("a b");
   });
 
@@ -44,8 +44,8 @@ describe("NbspPreserver", () => {
     const lute = fakeLute();
     const preserver = new NbspPreserver();
     preserver.install(lute);
-    lute.VditorIRDOM2Md("a b");
-    expect(preserver.restore("a b")).toBe("a b");
+    lute.VditorIRDOM2Md("a\u00a0b");
+    expect(preserver.restore("a\u00a0b")).toBe("a\u00a0b");
   });
 
   test("installing twice wraps the serializer once", () => {

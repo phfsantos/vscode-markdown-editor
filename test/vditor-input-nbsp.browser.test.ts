@@ -47,7 +47,7 @@ test("an IR edit keeps authored non-breaking spaces in the synced Markdown", asy
       mode: "ir",
       toolbar: [],
       undoDelay: 0,
-      value: "Price: 100 EUR\n\nEdit me\n",
+      value: "Price:\u00a0100 EUR\n\nEdit me\n",
       input: (markdown: string) => resolveInput?.(preserver.restore(markdown)),
       preview: {
         hljs: { enable: false },
@@ -74,5 +74,5 @@ test("an IR edit keeps authored non-breaking spaces in the synced Markdown", asy
   const markdown = await synced;
 
   expect(markdown).toContain("Edit me now");
-  expect(markdown).toContain("Price: 100 EUR");
+  expect(markdown).toContain("Price:\u00a0100 EUR");
 });

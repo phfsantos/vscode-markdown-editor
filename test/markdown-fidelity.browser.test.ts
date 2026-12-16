@@ -102,7 +102,7 @@ describe("Markdown fidelity corpus", () => {
       "callouts", "code-html", "crlf", "math", "mermaid", "nbsp", "tables", "widgets", "wiki-links",
     ]);
     expect(inputs["./fixtures/fidelity/crlf.md"]).toContain("\r\n");
-    expect(inputs["./fixtures/fidelity/nbsp.md"]).toContain(" ");
+    expect(inputs["./fixtures/fidelity/nbsp.md"]).toContain("\u00a0");
   });
 
   for (const { name, markdown } of corpus) {

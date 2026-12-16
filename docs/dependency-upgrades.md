@@ -22,7 +22,8 @@ bisects to one wave. Rules:
 Commit `0abdc6b` on `deps/safe-upgrades` (cut from `diff-view-overhaul` at
 `72ca9b0`), Node v22.22.3, 2026-12-16. Evidence:
 [`baseline.json`](dependency-upgrades/baseline.json), `yarn outdated`:
-[`baseline-outdated.txt`](dependency-upgrades/baseline-outdated.txt).
+[`baseline-outdated.txt`](dependency-upgrades/baseline-outdated.txt); after all waves:
+[`final-outdated.txt`](dependency-upgrades/final-outdated.txt) — every row in it is listed under [Holds](#holds).
 
 | Gate | Command | Exit | Result |
 | --- | --- | --- | --- |
@@ -68,7 +69,7 @@ listed under [Golden changes](#golden-changes).
 | 6b — lodash | — (no change) | lodash already 4.18.1 = latest since Wave 1 (in range of `^4.17.21`) | n/a | n/a | 0 | Nothing to move. |
 | 6c — jquery | `f964897` (hold) | jquery stays 3.8.0 (media) — 4.1.0 **held** | `--base 64070c4`: 0 downgrades | test 899/899 (no runtime change) | 0 | jquery-confirm 3.3.4 (latest; shipped via utils.ts) calls `$.trim`, removed in jQuery 4: `node scripts/check-jquery-confirm-compat.cjs` opens a dialog in jsdom under each jQuery copy — 3.8.0 renders it, 4.1.0 throws `TypeError: $.trim is not a function` and renders nothing (exit 1). |
 | 6d — @testing-library in media | `f964897` (stays) | @testing-library/dom 7.31.2 and @testing-library/user-event 13.5.0 remain media runtime dependencies | same | same | 0 | esbuild metafile ([`wave6-testing-library-metafile.json`](dependency-upgrades/wave6-testing-library-metafile.json)): both ship in out/media/main.js — 71 modules, 82,810 B — imported by utils.ts and fix-table-ir.ts (`user-event/dist/keyboard`). Condition for moving them out is not met. |
-| 4c — Vditor major | _this commit_ | vditor 3.11.3→4.0.1 (stable; no `-alpha` in yarn.lock; bundled Lute still 1.7.6). Landed after waves 5–6 because the NBSP break needed a user decision. | `--base 64070c4`: 0 downgrades | all exit 0; test 906/906 (+7: NbspPreserver unit cases + sync invariants), browser 215/215 (+2 GHSA-x2mx-f527-mxr9 cases), UI 10/10 + diff 14/14 — [`wave4c.json`](dependency-upgrades/wave4c.json) | vs wave 6a: VSIX +5,107 B; out/media −12,179; out/media/main.js −5,117 | Audit breaks fixed test-first: A1 NBSP via `NbspPreserver` (preserve chosen by the user), A4 XSS regression test, A5 `inlineMath: true` pinned. 10 SV/WYSIWYG goldens changed, each justified under Golden changes; no IR (shipped) golden changed. Pinned-version assertions updated in vditor-synchronization.browser.test.ts and vditor-custom-block-roundtrip.test.ts. |
+| 4c — Vditor major | `d38a522` | vditor 3.11.3→4.0.1 (stable; no `-alpha` in yarn.lock; bundled Lute still 1.7.6). Landed after waves 5–6 because the NBSP break needed a user decision. | `--base 64070c4`: 0 downgrades | all exit 0; test 906/906 (+7: NbspPreserver unit cases + sync invariants), browser 215/215 (+2 GHSA-x2mx-f527-mxr9 cases), UI 10/10 + diff 14/14 — [`wave4c.json`](dependency-upgrades/wave4c.json) | vs wave 6a: VSIX +5,107 B; out/media −12,179; out/media/main.js −5,117 | Audit breaks fixed test-first: A1 NBSP via `NbspPreserver` (preserve chosen by the user), A4 XSS regression test, A5 `inlineMath: true` pinned. 10 SV/WYSIWYG goldens changed, each justified under Golden changes; no IR (shipped) golden changed. Pinned-version assertions updated in vditor-synchronization.browser.test.ts and vditor-custom-block-roundtrip.test.ts. |
 
 ## Vditor 4 impact audit (3.11.3 → 4.0.1)
 
@@ -85,6 +86,7 @@ Every row carries its verdict in the JSON; the ones that matter:
 | # | Change in 4.0.1 | Our use (owner) | Verdict |
 | --- | --- | --- | --- |
 | A1 | `getMarkdown()` now applies `code160to32` in IR and WYSIWYG, and IR edits call `options.input(getMarkdown(vditor))` (ir/input.ts:56, ir/process.ts:55) | init-vditor.ts `input(value)` → `synchronizeVditorInput(contentSync, value)` syncs that value to the document | **BREAK → fixed in 4c** (user decision: preserve NBSP). `packages/media/src/nbsp-preservation.ts` wraps the editor's `lute.VditorIRDOM2Md` only to remember its last output (returned unchanged), and the input callback syncs `nbspPreserver.restore(value)`: the remembered text is used only when turning its U+00A0 into spaces yields exactly Vditor's value. No reserialization, nothing injected into Vditor's preview or copy paths. Tests: `test/vditor-input-nbsp.browser.test.ts` (red on 4.0.1 before the fix), `test/nbsp-preservation.test.ts`, and two AST rules in `test/media-sync-invariants.test.ts`. |
+| A1 limits | Outside review (Codex, read-only) of NbspPreserver | — | No stale/mismatched substitution and nothing leaked to Vditor's preview or copy paths. Known limits, none introduced here: (a) a browser-inserted U+00A0 from typing a double space in a `white-space: nowrap` table cell is persisted — the 3.x behaviour the user chose to keep; (b) a blockquote whose only content is U+00A0 is dropped by Lute's IR serializer (same Lute 1.7.6 as before); (c) clipboard-selection.js trims a trailing U+00A0 on cut (existing clipboard code). Follow-ups. |
 | A2 | `sv.element`: `HTMLPreElement` → `HTMLTextAreaElement` (SV rewritten on a textarea) | image-uri-converter.ts:197 `ir?.element \|\| wysiwyg?.element \|\| sv?.element` | No impact: the editor is locked to IR (toolbar.ts removes edit-mode) and `ir.element` always exists, so the SV fallback is unreachable. |
 | A3 | `.vditor-sv` is now the textarea; `vditor-sv__marker*` classes removed | find-replace.ts:925 selector list, line-number-renderer.ts selectors; no use of `vditor-sv__marker*` | No impact while IR-locked; SV DOM walks would find no text nodes. |
 | A4 | `mediaRender` builds video/audio/iframe via DOM `setAttribute` instead of HTML interpolation (GHSA-x2mx-f527-mxr9) | Reachable: toolbar "more" → `both` opens the preview pane (`previewRender` → `mediaRender`) | Fixed by 4.0.1. `test/vditor-media-render-xss.browser.test.ts` (video + audio payloads) fails on 3.11.3 (injected `<img onerror>`) and passes on 4.0.1. Note the editor webview CSP allows `script-src 'unsafe-inline'`, so the payload was executable before. |
@@ -106,6 +108,16 @@ Every row carries its verdict in the JSON; the ones that matter:
 
 | Package | Held at | Latest | Reason |
 | --- | --- | --- | --- |
+| typescript (all workspaces) | 5.9.3 | 7.0.2 | Out of scope by plan: TypeScript 7 (native compiler) is evaluated separately. |
+| @types/vscode | 1.95.0 | 1.150.0 | Follows `engines.vscode` (^1.95.0); raising either is a separate recorded decision (deps:check enforces it). |
+| @types/node (root, media) | 22.20.8 | 26.6.12 | Deliberately matches the Node major in .nvmrc and CI (22), per Wave 2. |
+| vitest, @vitest/* (root, core, widgets) | 4.1.12 | 5.1.2 | The plan unifies on vitest 4; vitest 5 is a new major for a separate wave (must move in lockstep with the exact `@vitest/browser-playwright` pin). |
+| eslint | 9.39.5 | 10.17.0 | The plan targets ESLint 9 (flat config); ESLint 10 drops the deprecated core rules kept for parity (`no-extra-semi`, `no-mixed-spaces-and-tabs`), so it needs its own rule-parity wave. |
+| @testing-library/jest-dom (widgets, dev) | 6.10.0 | 8.0.0 | Not in Wave 5's list; two majors, test-only. Follow-up. |
+| @babel/runtime-corejs3 (media) | 7.29.20 | 8.1.8 | Not in any wave; Babel 8 major. Follow-up (check whether shipped code still needs it). |
+| @phfsantos/kanban-board (media) | 1.3.3 (exact pin) | 1.3.4 | Not in any wave; exact-pinned first-party renderer — bump with a kanban round-trip check. Follow-up. |
+| @vscode/codicons | 0.0.41 | 0.0.46-24 | `latest` is a prerelease; prereleases are excluded. |
+| foy, ts-node, dotenv, mime-types (root) | 0.2.44, 9.1.1, 17.4.2, 2.1.35 | 1.1.2, 10.9.2, 18.0.10, 3.0.2 | Build/runtime majors outside the plan's waves (foy drives `yarn package`; mime-types ships in the extension). Follow-up wave. |
 | jquery (media) | 3.8.0 | 4.1.0 | jquery-confirm 3.3.4 (no newer release) uses `$.trim`, removed in jQuery 4; dialogs throw and do not render (`scripts/check-jquery-confirm-compat.cjs`). Unblock by replacing jquery-confirm or patching its three `$.trim` calls. |
 | @testing-library/dom, @testing-library/user-event (media) | 7.31.2, 13.5.0 | 10.4.2, 14.6.15 | Shipped in the webview bundle (keyboard simulation in utils.ts / fix-table-ir.ts), so a major bump is a runtime behaviour change outside Wave 6's scope; replacing the keyboard simulation is a follow-up. |
 | recharts, @lit/react, dompurify (widgets) | upgraded | — | Not held, but imported by no source file; removal is a follow-up. |

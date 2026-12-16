@@ -10,7 +10,7 @@
  * yields exactly the value Vditor passed. Anything else keeps the callback value.
  */
 
-const NBSP = / /g;
+const NBSP = /\u00a0/g;
 const WRAPPED = Symbol("nbsp-preserver");
 
 interface IRSerializer {
@@ -27,7 +27,7 @@ export class NbspPreserver {
     const serialize = lute.VditorIRDOM2Md.bind(lute);
     lute.VditorIRDOM2Md = (html: string) => {
       const markdown = serialize(html);
-      this.remembered = markdown.includes(" ") ? markdown : null;
+      this.remembered = markdown.includes("\u00a0") ? markdown : null;
       return markdown;
     };
     lute[WRAPPED] = true;
@@ -37,7 +37,7 @@ export class NbspPreserver {
   restore(value: string): string {
     const remembered = this.remembered;
     this.remembered = null;
-    if (remembered === null || value.includes(" ")) return value;
+    if (remembered === null || value.includes("\u00a0")) return value;
     return remembered.replace(NBSP, " ") === value ? remembered : value;
   }
 }
