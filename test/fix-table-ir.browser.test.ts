@@ -1,8 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
-// The webview bundle defines `global`; @testing-library's pretty-format reads it at import time.
-(globalThis as any).global ??= globalThis;
-const { fixTableIr } = await import('../packages/media/src/fix-table-ir');
+import { fixTableIr } from '../packages/media/src/fix-table-ir';
 
 let root: HTMLElement;
 
@@ -102,3 +100,19 @@ for (const [type, key, shift] of tableHotkeys) {
     expect(hotkey!.shiftKey).toBe(shift);
   });
 }
+
+test('off the Mac the table hotkey uses Ctrl and the shifted character', async () => {
+  const { dispatchTableHotkey } = await import('../packages/media/src/table-hotkeys');
+  const seen: string[] = [];
+  const target = document.createElement('div');
+  for (const type of ['keydown', 'keyup']) {
+    target.addEventListener(type, e => {
+      const k = e as KeyboardEvent;
+      seen.push(`${type}:${k.key}:${k.ctrlKey ? 'C' : ''}${k.metaKey ? 'M' : ''}${k.shiftKey ? 'S' : ''}`);
+    });
+  }
+  dispatchTableHotkey(target, { key: '+', shift: true }, false);
+  expect(seen).toEqual([
+    'keydown:Control:C', 'keydown:Shift:CS', 'keydown:+:CS', 'keyup:+:CS', 'keyup:Shift:C', 'keyup:Control:',
+  ]);
+});

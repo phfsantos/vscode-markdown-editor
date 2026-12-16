@@ -1,7 +1,7 @@
 /**
  * ir 模式下支持 table 编辑
  */
-import { keyboard } from '@testing-library/user-event/dist/keyboard'
+import { dispatchTableHotkey, type Hotkey } from './table-hotkeys'
 import $ from 'jquery'
 import { updateHotkeyTip } from 'vditor/src/ts/util/compatibility'
 import { lang } from './lang'
@@ -96,52 +96,29 @@ export function fixTableIr() {
   </div>`.trim()
       $(tablePanel).on('click', '.vditor-icon', (e) => {
         let type = $(e.target).attr('data-type')
-        const handleMap = {
-          left: [
-            '{ctrl}{shift}l{/shift}{/ctrl}',
-            '{meta}{shift}l{/shift}{/meta}',
-          ],
-          center: [
-            '{ctrl}{shift}c{/shift}{/ctrl}',
-            '{meta}{shift}c{/shift}{/meta}',
-          ],
-          right: [
-            '{ctrl}{shift}r{/shift}{/ctrl}',
-            '{meta}{shift}r{/shift}{/meta}',
-          ],
-          insertRowA: [
-            '{ctrl}{shift}f{/shift}{/ctrl}',
-            '{meta}{shift}f{/shift}{/meta}',
-          ],
-          insertRowB: ['{ctrl}={/ctrl}', '{meta}={/meta}'],
-          deleteRow: ['{ctrl}-{/ctrl}', '{meta}-{/meta}'],
-          insertColumnL: [
-            '{ctrl}{shift}g{/shift}{/ctrl}',
-            '{meta}{shift}g{/shift}{/meta}',
-          ],
-          insertColumnR: [
-            '{ctrl}{shift}+{/shift}{/ctrl}',
-            '{meta}{shift}={/shift}{/meta}',
-          ],
-          deleteColumn: [
-            '{ctrl}{shift}_{/shift}{/ctrl}',
-            '{meta}{shift}-{/shift}{/meta}',
-          ], // 有的是+ 有的是=; -/_ 都是为了fix不同平 bug
+        // Vditor's table hotkeys, matched on event.key plus modifiers. Off the
+        // Mac, Vditor expects the shifted characters for ⇧⌘= and ⇧⌘-.
+        const isMac = navigator.platform.toLowerCase().includes('mac')
+        const handleMap: Record<string, [other: Hotkey, mac: Hotkey]> = {
+          left: [{ key: 'l', shift: true }, { key: 'l', shift: true }],
+          center: [{ key: 'c', shift: true }, { key: 'c', shift: true }],
+          right: [{ key: 'r', shift: true }, { key: 'r', shift: true }],
+          insertRowA: [{ key: 'f', shift: true }, { key: 'f', shift: true }],
+          insertRowB: [{ key: '=' }, { key: '=' }],
+          deleteRow: [{ key: '-' }, { key: '-' }],
+          insertColumnL: [{ key: 'g', shift: true }, { key: 'g', shift: true }],
+          insertColumnR: [{ key: '+', shift: true }, { key: '=', shift: true }],
+          deleteColumn: [{ key: '_', shift: true }, { key: '-', shift: true }],
         }
-        let k =
-          handleMap[type][
-            navigator.platform.toLowerCase().includes('mac') ? 1 : 0
-          ]
-        disableVscodeHotkeys = true
-        Promise.resolve(
-          keyboard(k, {
-            document: {
-              body: eventRoot,
-            } as any,
-          })
-        ).finally(() => {
-          disableVscodeHotkeys = false
-        })
+        const hotkey = handleMap[type]?.[isMac ? 1 : 0]
+        if (hotkey) {
+          disableVscodeHotkeys = true
+          try {
+            dispatchTableHotkey(eventRoot, hotkey, isMac)
+          } finally {
+            disableVscodeHotkeys = false
+          }
+        }
         e.stopPropagation()
       })
     }

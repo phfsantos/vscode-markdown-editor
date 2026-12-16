@@ -22,6 +22,37 @@ export function parseYarnLock(text) {
   return resolved;
 }
 
+/**
+ * Who requests each selector: Map<"name@range", requester entries>, where a
+ * requester entry is the selector list of a lockfile entry whose
+ * dependencies/optionalDependencies name that range. Selectors no entry
+ * requests are direct (manifest) dependencies.
+ */
+export function parseYarnLockRequesters(text) {
+  const requesters = new Map();
+  let selectors = null;
+  let inDeps = false;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    if (!line.startsWith(" ") && line.endsWith(":")) {
+      selectors = line.slice(0, -1).split(/,\s*/).map((s) => s.trim().replace(/^"|"$/g, ""));
+      inDeps = false;
+      continue;
+    }
+    if (/^ {2}\S/.test(line)) {
+      inDeps = /^ {2}(dependencies|optionalDependencies):$/.test(line);
+      continue;
+    }
+    const dep = inDeps && selectors ? /^ {4}"?([^"\s]+)"? "?([^"]*)"?$/.exec(line) : null;
+    if (dep) {
+      const requested = `${dep[1]}@${dep[2]}`;
+      if (!requesters.has(requested)) requesters.set(requested, []);
+      requesters.get(requested).push(selectors);
+    }
+  }
+  return requesters;
+}
+
 function splitVersion(version) {
   const [core, pre] = version.split("+")[0].split(/-(.*)/s);
   return { core: core.split(".").map(Number), pre: pre ? pre.split(".") : [] };
@@ -72,8 +103,11 @@ function highestByPackage(lock) {
  *   new ones, where the highest new selector resolves lower than the highest
  *   removed one (a pin moved to an older release). Dropping a copy without a
  *   replacement, or a new consumer of an older major, is not a downgrade.
+ *   With `baseRequesters` (parseYarnLockRequesters of the base lockfile), a
+ *   removed selector that was only requested by entries that are themselves
+ *   gone (an orphaned transitive chain) is left out of that comparison.
  */
-export function findDowngrades(base, head) {
+export function findDowngrades(base, head, baseRequesters = new Map()) {
   const downgrades = [];
   const reported = new Set();
   for (const [selector, from] of base) {
@@ -83,7 +117,11 @@ export function findDowngrades(base, head) {
       reported.add(packageName(selector));
     }
   }
-  const removed = highestByPackage(new Map([...base].filter(([selector]) => !head.has(selector))));
+  const orphaned = (selector) => {
+    const requestedBy = baseRequesters.get(selector);
+    return Boolean(requestedBy?.length) && requestedBy.every((entry) => entry.every((s) => !head.has(s)));
+  };
+  const removed = highestByPackage(new Map([...base].filter(([selector]) => !head.has(selector) && !orphaned(selector))));
   const added = highestByPackage(new Map([...head].filter(([selector]) => !base.has(selector))));
   for (const [name, from] of removed) {
     const to = added.get(name);
@@ -116,7 +154,7 @@ async function main(argv) {
   if (!baseRef) throw new Error("--base needs a git ref");
   const baseText = execFileSync("git", ["show", `${baseRef}:yarn.lock`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const head = parseYarnLock(readFileSync("yarn.lock", "utf8"));
-  const downgrades = findDowngrades(parseYarnLock(baseText), head);
+  const downgrades = findDowngrades(parseYarnLock(baseText), head, parseYarnLockRequesters(baseText));
   const engine = JSON.parse(readFileSync("package.json", "utf8")).engines?.vscode ?? "";
   const typeErrors = checkTypesVscode(engine, head);
   for (const d of downgrades) console.error(`DOWNGRADE ${d.selector}: ${d.from} -> ${d.to} (${d.kind})`);

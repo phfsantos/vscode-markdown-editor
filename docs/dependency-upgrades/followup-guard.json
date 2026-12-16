@@ -1,0 +1,32 @@
+{
+  "label": "followup-guard",
+  "commit": "99f9267",
+  "dirty": true,
+  "node": "v22.22.3",
+  "date": "2026-12-16T22:03:34.395Z",
+  "logs": "/private/tmp/md-gates-followup-guard",
+  "gates": {
+    "lint": {
+      "command": "yarn lint",
+      "exitCode": 0,
+      "seconds": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "check-types": {
+      "command": "yarn check-types",
+      "exitCode": 0,
+      "seconds": 12,
+      "errors": 0
+    },
+    "test": {
+      "command": "yarn test",
+      "exitCode": 0,
+      "seconds": 33,
+      "runs": 3,
+      "passed": 913,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}
