@@ -1,0 +1,68 @@
+{
+  "label": "baseline",
+  "commit": "0abdc6b",
+  "dirty": false,
+  "node": "v22.22.3",
+  "date": "2026-12-16T19:31:23.785Z",
+  "logs": "/private/tmp/md-gates-baseline",
+  "gates": {
+    "lint": {
+      "command": "yarn lint",
+      "exitCode": 0,
+      "seconds": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "check-types": {
+      "command": "yarn check-types",
+      "exitCode": 0,
+      "seconds": 13,
+      "errors": 0
+    },
+    "test": {
+      "command": "yarn test",
+      "exitCode": 0,
+      "seconds": 32,
+      "runs": 3,
+      "passed": 895,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test:browser": {
+      "command": "yarn test:browser",
+      "exitCode": 0,
+      "seconds": 10,
+      "runs": 1,
+      "passed": 211,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package": {
+      "command": "yarn package && vsce@4.1.1 package --no-dependencies",
+      "exitCode": 0,
+      "seconds": 230,
+      "bytes": {
+        "vsix": 7462090,
+        "dist/extension.js": 1741290,
+        "out/media/main.js": 1995451,
+        "out/media": 30042564,
+        "out/widgets": 5266630
+      }
+    },
+    "test:ui:release": {
+      "command": "MARKDOWN_UI_VSIX=<vsix> yarn test:ui:release",
+      "exitCode": 0,
+      "seconds": 67,
+      "evidence": "/private/tmp/md-release-mbMIg3",
+      "release": {
+        "tests": 10,
+        "failures": 0
+      },
+      "diff": {
+        "tests": 14,
+        "failures": 0
+      },
+      "note": "rerun on the same baseline VSIX with ProjectMind/.extest native binaries (2026-12-16T19:36:57.153Z)"
+    }
+  }
+}
