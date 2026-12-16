@@ -59,6 +59,7 @@ listed under [Golden changes](#golden-changes).
 
 | Wave | Commit | Versions before → after | deps:check | Gates vs baseline | Bundle delta | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 — in-range refresh | _this commit_ | `yarn upgrade` (no `--latest`, no range edits): 156 packages moved in range, incl. @babel/runtime-corejs3 7.29.7→7.29.20, @testing-library/jest-dom 6.9.1→6.10.0, @types/react 18.3.31→18.3.33, dompurify 3.4.11→3.5.1, jquery (media) 3.7.1→3.8.0, playwright 1.62.1→1.66.0, vite (vitest's) 8.1.3→8.4.4 | `--base 64070c4`: 0 downgrades | all exit 0; test 895/895, browser 211/211, UI 10/10 + diff 14/14 (= baseline) — [`wave1.json`](dependency-upgrades/wave1.json) | VSIX +13,541 B; dist/extension.js +35,496; out/media/main.js +2,238; out/widgets 0 (dompurify is not imported by any widget source) | vitest family held (see Holds). First run: S7 perf test timed out at 5.9 s under machine load; passed on rerun, no code change. Needs `npx playwright install chromium` after the playwright bump. |
 
 ## Golden changes
 
@@ -69,3 +70,4 @@ listed under [Golden changes](#golden-changes).
 
 | Package | Held at | Latest | Reason |
 | --- | --- | --- | --- |
+| vitest, @vitest/coverage-v8, @vitest/* | 4.1.10 | 4.1.12 in range (5.1.2 latest) | Wave 1 only: `@vitest/browser-playwright` is exact-pinned `4.1.10`; moving vitest alone split `@vitest/mocker` and the nested copy could not resolve nohoisted `vite` (test:browser startup `ERR_MODULE_NOT_FOUND`). Moves in lockstep in Wave 2. |
