@@ -173,6 +173,8 @@ function testVsixIgnoreExcludesRepositoryTooling() {
     '.codex/',
     '.agents/',
     '.vitest-attachments/',
+    // vitest 5 writes attachments and failure screenshots here.
+    '.vitest/',
     'vitest.browser.config.ts',
     '.nvmrc',
     'AGENTS.md',

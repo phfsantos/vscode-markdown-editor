@@ -55,6 +55,7 @@ plans/
 .codex/
 .agents/
 .vitest-attachments/
+.vitest/
 vitest.browser.config.ts
 .nvmrc
 AGENTS.md
