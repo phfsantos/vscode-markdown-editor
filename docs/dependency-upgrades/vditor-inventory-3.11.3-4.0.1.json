@@ -1,0 +1,1185 @@
+{
+  "summary": {
+    "old": "3.11.3",
+    "new": "4.0.1",
+    "total": 90,
+    "byVerdict": {
+      "absent in both (ours)": 45,
+      "present in both": 44,
+      "TYPE CHANGED": 1
+    }
+  },
+  "rows": [
+    {
+      "kind": "class",
+      "key": "vditor-active-line-number",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/line-number-renderer.ts:10"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-content",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/diff/diff.css:261",
+        "packages/media/src/find-replace.ts:925",
+        "packages/media/src/find-replace.ts:938",
+        "packages/media/src/main.css:53"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-context-menu",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/init-vditor.ts:479",
+        "packages/media/src/main.css:115",
+        "packages/media/src/main.css:127",
+        "packages/media/src/main.css:134",
+        "packages/media/src/main.css:85"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-contextmenu",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/init-vditor.ts:479",
+        "packages/media/src/main.css:114",
+        "packages/media/src/main.css:126",
+        "packages/media/src/main.css:133",
+        "packages/media/src/main.css:84",
+        "packages/media/src/vscode-integrator.ts:1195"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-copy",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/init-vditor.ts:771"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-highlight",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1041",
+        "packages/media/src/main.css:451"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-highlight--current",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1041",
+        "packages/media/src/find-replace.ts:1158",
+        "packages/media/src/find-replace.ts:1164",
+        "packages/media/src/main.css:460"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-replaced",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1197",
+        "packages/media/src/find-replace.ts:1236",
+        "packages/media/src/main.css:466"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:117",
+        "packages/media/src/main.css:275",
+        "packages/media/src/main.css:489",
+        "packages/media/src/main.css:505",
+        "packages/media/src/main.css:518"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:367",
+        "packages/media/src/main.css:382",
+        "packages/media/src/main.css:387",
+        "packages/media/src/main.css:391"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--close",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:404"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--next",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:403"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--prev",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:402"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--replace",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:413"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--replace-all",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:414"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__button--toggle-replace",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:405"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__buttons",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:362"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__container",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:292"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__find-input",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:196"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__input",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:312",
+        "packages/media/src/main.css:327",
+        "packages/media/src/main.css:332",
+        "packages/media/src/main.css:510"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__input-group",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:307"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__match-count",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1121",
+        "packages/media/src/find-replace.ts:1124",
+        "packages/media/src/find-replace.ts:1127",
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:198",
+        "packages/media/src/main.css:336"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__match-count--none",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1124",
+        "packages/media/src/main.css:350"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__match-count--searching",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:1121",
+        "packages/media/src/main.css:355"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__option",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:417",
+        "packages/media/src/main.css:434",
+        "packages/media/src/main.css:445"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__option--active",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:443",
+        "packages/media/src/find-replace.ts:453",
+        "packages/media/src/find-replace.ts:463",
+        "packages/media/src/main.css:439"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__option--match-case",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:420",
+        "packages/media/src/find-replace.ts:442"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__option--regex",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:422",
+        "packages/media/src/find-replace.ts:462"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__option--whole-word",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:421",
+        "packages/media/src/find-replace.ts:452"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__options",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:412"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__options-row",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:211",
+        "packages/media/src/main.css:404"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__replace-input",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:197"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__replace-row",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/find-replace.ts:210",
+        "packages/media/src/main.css:396",
+        "packages/media/src/main.css:400"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget__row",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:118",
+        "packages/media/src/main.css:296",
+        "packages/media/src/main.css:303"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-find-widget--replace-mode",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/find-replace.ts:218",
+        "packages/media/src/find-replace.ts:222",
+        "packages/media/src/find-replace.ts:433",
+        "packages/media/src/main.css:400"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:34",
+        "packages/media/src/fix-table-ir.ts:41",
+        "packages/media/src/fix-table-ir.ts:48",
+        "packages/media/src/fix-table-ir.ts:55",
+        "packages/media/src/fix-table-ir.ts:62",
+        "packages/media/src/fix-table-ir.ts:69",
+        "packages/media/src/fix-table-ir.ts:76",
+        "packages/media/src/fix-table-ir.ts:83",
+        "packages/media/src/fix-table-ir.ts:90",
+        "packages/media/src/fix-table-ir.ts:97",
+        "packages/media/src/main.css:164",
+        "packages/media/src/main.css:170"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon--current",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:34"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-align-center",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:41"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-align-left",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:34"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-align-right",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:48"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-delete-column",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:90"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-delete-row",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:83"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-insert-column",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:76"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-insert-columnb",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:69"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-insert-row",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:62"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-icon-insert-rowb",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:55"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:130",
+        "packages/media/src/agent-activity-controller.ts:37",
+        "packages/media/src/context-menu.ts:362",
+        "packages/media/src/context-menu.ts:616",
+        "packages/media/src/context-menu.ts:713",
+        "packages/media/src/cursor-manager.ts:323",
+        "packages/media/src/diagnostic-visualizer.ts:1278",
+        "packages/media/src/diagnostic-visualizer.ts:138",
+        "packages/media/src/diagnostic-visualizer.ts:392",
+        "packages/media/src/diagnostic-visualizer.ts:808",
+        "packages/media/src/diagnostic-visualizer.ts:882",
+        "packages/media/src/diff/controller.ts:24",
+        "packages/media/src/editor-context-controller.ts:62",
+        "packages/media/src/editor-context-controller.ts:82",
+        "packages/media/src/find-replace.ts:925",
+        "packages/media/src/find-replace.ts:935",
+        "packages/media/src/init-vditor.ts:415",
+        "packages/media/src/init-vditor.ts:530",
+        "packages/media/src/init-vditor.ts:616",
+        "packages/media/src/init-vditor.ts:649",
+        "packages/media/src/inline-suggestion-ui.ts:295",
+        "packages/media/src/line-number-renderer.ts:4",
+        "packages/media/src/main.css:182",
+        "packages/media/src/main.css:525",
+        "packages/media/src/main.css:59",
+        "packages/media/src/main.css:66",
+        "packages/media/src/read-only-ui.ts:196",
+        "packages/media/src/read-only-ui.ts:78",
+        "packages/media/src/tool-selector.ts:69",
+        "packages/media/src/vscode-integrator.ts:579"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__marker",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/diagnostic-matcher.ts:364",
+        "packages/media/src/editor-context-controller.ts:9",
+        "packages/media/src/main.css:889",
+        "packages/media/src/main.css:890",
+        "packages/media/src/main.css:895",
+        "packages/media/src/main.css:896",
+        "packages/media/src/wiki-link-handler.ts:331",
+        "packages/media/src/wiki-link-handler.ts:417"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__marker--post",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/wiki-link-handler.ts:417"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__marker--pre",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/clipboard-selection.js:120",
+        "packages/media/src/clipboard-selection.js:67",
+        "packages/media/src/context-menu.ts:605",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:279",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:372",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:484",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:485",
+        "packages/media/src/renderers/init.ts:71",
+        "packages/media/src/vscode-integrator.ts:655",
+        "packages/media/src/wiki-link-handler.ts:331"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__node",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/clipboard-selection.js:117",
+        "packages/media/src/diagnostic-matcher.ts:363",
+        "packages/media/src/diagnostic-visualizer.ts:506",
+        "packages/media/src/main.css:1087",
+        "packages/media/src/main.css:1088",
+        "packages/media/src/main.css:1089",
+        "packages/media/src/main.css:1090",
+        "packages/media/src/main.css:1097",
+        "packages/media/src/main.css:1098",
+        "packages/media/src/main.css:1099",
+        "packages/media/src/main.css:1100",
+        "packages/media/src/main.css:1105",
+        "packages/media/src/main.css:1112",
+        "packages/media/src/main.css:1116",
+        "packages/media/src/main.css:1120",
+        "packages/media/src/main.css:883",
+        "packages/media/src/main.css:889",
+        "packages/media/src/main.css:890",
+        "packages/media/src/main.css:895",
+        "packages/media/src/main.css:896",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:1124",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:577",
+        "packages/media/src/renderers/builtin/KanbanRenderer.ts:291",
+        "packages/media/src/renderers/builtin/KanbanRenderer.ts:81",
+        "packages/media/src/renderers/builtin/PlaygroundRenderer.ts:58",
+        "packages/media/src/renderers/builtin/TableRenderer.ts:109",
+        "packages/media/src/renderers/builtin/TableRenderer.ts:740",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:179",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:196",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:561",
+        "packages/media/src/wiki-link-handler.ts:322"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__node--expand",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/main.css:1105",
+        "packages/media/src/main.css:1112",
+        "packages/media/src/main.css:1116",
+        "packages/media/src/main.css:1120",
+        "packages/media/src/main.css:895",
+        "packages/media/src/main.css:896"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-ir__preview",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:133",
+        "packages/media/src/clipboard-selection.js:116",
+        "packages/media/src/clipboard-selection.js:77",
+        "packages/media/src/editor-context-controller.ts:9",
+        "packages/media/src/main.css:1087",
+        "packages/media/src/main.css:1088",
+        "packages/media/src/main.css:1089",
+        "packages/media/src/main.css:1090",
+        "packages/media/src/main.css:1097",
+        "packages/media/src/main.css:1098",
+        "packages/media/src/main.css:1099",
+        "packages/media/src/main.css:1100",
+        "packages/media/src/main.css:1105",
+        "packages/media/src/main.css:1112",
+        "packages/media/src/main.css:1116",
+        "packages/media/src/main.css:1120",
+        "packages/media/src/main.css:852",
+        "packages/media/src/main.css:870",
+        "packages/media/src/main.css:874",
+        "packages/media/src/main.css:903",
+        "packages/media/src/main.css:909",
+        "packages/media/src/main.css:913",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:1037",
+        "packages/media/src/wiki-link-handler.ts:336"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-line-number",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/diff-line-dom-mapper.ts:134",
+        "packages/media/src/line-number-renderer.ts:657",
+        "packages/media/src/line-number-renderer.ts:9"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-line-number-gutter",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/diff-line-dom-mapper.ts:133",
+        "packages/media/src/line-number-renderer.ts:618",
+        "packages/media/src/line-number-renderer.ts:8"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-line-number-gutter-width",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/line-number-renderer.ts:23"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-line-number-padding-left",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/line-number-renderer.ts:24"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-line-number-styles",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/line-number-renderer.ts:16"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-menu",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/init-vditor.ts:479",
+        "packages/media/src/main.css:113",
+        "packages/media/src/main.css:125",
+        "packages/media/src/main.css:132",
+        "packages/media/src/main.css:83",
+        "packages/media/src/vscode-integrator.ts:1195"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-menu__item",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/main.css:113",
+        "packages/media/src/main.css:114",
+        "packages/media/src/main.css:115",
+        "packages/media/src/main.css:125",
+        "packages/media/src/main.css:126",
+        "packages/media/src/main.css:127"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-menu__item--separator",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/main.css:132",
+        "packages/media/src/main.css:133",
+        "packages/media/src/main.css:134"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:27",
+        "packages/media/src/main.css:528",
+        "packages/media/src/main.css:535",
+        "packages/media/src/main.css:547",
+        "packages/media/src/main.css:555",
+        "packages/media/src/utils.ts:58"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel_hover",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/main.css:548",
+        "packages/media/src/main.css:556",
+        "packages/media/src/utils.ts:63",
+        "packages/media/src/utils.ts:68"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel--arrow",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/utils.ts:99"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel--left",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/utils.ts:99"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel--none",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:27"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-panel-ir",
+      "verdict": "absent in both (ours)",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:27"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-reset",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:130",
+        "packages/media/src/agent-activity-controller.ts:37",
+        "packages/media/src/agent-activity-controller.ts:65",
+        "packages/media/src/context-menu.ts:362",
+        "packages/media/src/context-menu.ts:363",
+        "packages/media/src/context-menu.ts:364",
+        "packages/media/src/context-menu.ts:616",
+        "packages/media/src/context-menu.ts:716",
+        "packages/media/src/cursor-manager.ts:323",
+        "packages/media/src/cursor-manager.ts:324",
+        "packages/media/src/cursor-manager.ts:325",
+        "packages/media/src/diagnostic-visualizer.ts:1278",
+        "packages/media/src/diagnostic-visualizer.ts:1279",
+        "packages/media/src/diagnostic-visualizer.ts:1280",
+        "packages/media/src/diagnostic-visualizer.ts:138",
+        "packages/media/src/diagnostic-visualizer.ts:140",
+        "packages/media/src/diagnostic-visualizer.ts:143",
+        "packages/media/src/diagnostic-visualizer.ts:392",
+        "packages/media/src/diagnostic-visualizer.ts:394",
+        "packages/media/src/diagnostic-visualizer.ts:397",
+        "packages/media/src/diagnostic-visualizer.ts:808",
+        "packages/media/src/diagnostic-visualizer.ts:812",
+        "packages/media/src/diagnostic-visualizer.ts:817",
+        "packages/media/src/diagnostic-visualizer.ts:882",
+        "packages/media/src/diagnostic-visualizer.ts:886",
+        "packages/media/src/diagnostic-visualizer.ts:891",
+        "packages/media/src/diff/controller.ts:24",
+        "packages/media/src/diff/diff.css:90",
+        "packages/media/src/diff/layers.ts:151",
+        "packages/media/src/editor-context-controller.ts:29",
+        "packages/media/src/editor-context-controller.ts:62",
+        "packages/media/src/editor-context-controller.ts:82",
+        "packages/media/src/init-vditor.ts:415",
+        "packages/media/src/init-vditor.ts:416",
+        "packages/media/src/init-vditor.ts:417",
+        "packages/media/src/init-vditor.ts:530",
+        "packages/media/src/init-vditor.ts:531",
+        "packages/media/src/init-vditor.ts:532",
+        "packages/media/src/init-vditor.ts:616",
+        "packages/media/src/init-vditor.ts:617",
+        "packages/media/src/init-vditor.ts:618",
+        "packages/media/src/inline-suggestion-ui.ts:295",
+        "packages/media/src/line-number-renderer.ts:4",
+        "packages/media/src/line-number-renderer.ts:5",
+        "packages/media/src/line-number-renderer.ts:6",
+        "packages/media/src/main.css:175",
+        "packages/media/src/main.css:182",
+        "packages/media/src/main.css:183",
+        "packages/media/src/main.css:184",
+        "packages/media/src/main.css:190",
+        "packages/media/src/main.css:191",
+        "packages/media/src/main.css:192",
+        "packages/media/src/main.css:193",
+        "packages/media/src/main.css:194",
+        "packages/media/src/main.css:195",
+        "packages/media/src/main.css:200",
+        "packages/media/src/main.css:204",
+        "packages/media/src/main.css:209",
+        "packages/media/src/main.css:210",
+        "packages/media/src/main.css:214",
+        "packages/media/src/main.css:215",
+        "packages/media/src/main.css:220",
+        "packages/media/src/main.css:227",
+        "packages/media/src/main.css:228",
+        "packages/media/src/main.css:229",
+        "packages/media/src/main.css:235",
+        "packages/media/src/main.css:236",
+        "packages/media/src/main.css:241",
+        "packages/media/src/main.css:242",
+        "packages/media/src/main.css:246",
+        "packages/media/src/main.css:250",
+        "packages/media/src/main.css:255",
+        "packages/media/src/main.css:256",
+        "packages/media/src/main.css:257",
+        "packages/media/src/main.css:261",
+        "packages/media/src/main.css:525",
+        "packages/media/src/main.css:560",
+        "packages/media/src/main.css:66",
+        "packages/media/src/main.css:67",
+        "packages/media/src/main.css:68",
+        "packages/media/src/main.css:77",
+        "packages/media/src/read-only-ui.ts:196",
+        "packages/media/src/read-only-ui.ts:78",
+        "packages/media/src/read-only-ui.ts:79",
+        "packages/media/src/read-only-ui.ts:80",
+        "packages/media/src/tool-selector.ts:69",
+        "packages/media/src/vscode-integrator.ts:579",
+        "packages/media/src/vscode-integrator.ts:580",
+        "packages/media/src/vscode-integrator.ts:581"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-sv",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/context-menu.ts:364",
+        "packages/media/src/context-menu.ts:715",
+        "packages/media/src/cursor-manager.ts:325",
+        "packages/media/src/diagnostic-visualizer.ts:1280",
+        "packages/media/src/diagnostic-visualizer.ts:143",
+        "packages/media/src/diagnostic-visualizer.ts:397",
+        "packages/media/src/diagnostic-visualizer.ts:817",
+        "packages/media/src/diagnostic-visualizer.ts:891",
+        "packages/media/src/find-replace.ts:925",
+        "packages/media/src/find-replace.ts:937",
+        "packages/media/src/init-vditor.ts:417",
+        "packages/media/src/init-vditor.ts:532",
+        "packages/media/src/init-vditor.ts:618",
+        "packages/media/src/init-vditor.ts:651",
+        "packages/media/src/inline-suggestion-ui.ts:295",
+        "packages/media/src/line-number-renderer.ts:6",
+        "packages/media/src/main.css:184",
+        "packages/media/src/main.css:61",
+        "packages/media/src/main.css:68",
+        "packages/media/src/read-only-ui.ts:196",
+        "packages/media/src/read-only-ui.ts:80",
+        "packages/media/src/vscode-integrator.ts:581"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-toolbar",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:122",
+        "packages/media/src/agent-activity.css:20",
+        "packages/media/src/diff/diff.css:267",
+        "packages/media/src/diff/status-bar.ts:105",
+        "packages/media/src/diff/status-bar.ts:62",
+        "packages/media/src/diff/status-bar.ts:70",
+        "packages/media/src/editor-context-controller.ts:9",
+        "packages/media/src/find-replace.ts:236",
+        "packages/media/src/main.css:147",
+        "packages/media/src/main.css:154",
+        "packages/media/src/main.css:159",
+        "packages/media/src/main.css:163",
+        "packages/media/src/main.css:164",
+        "packages/media/src/main.css:169",
+        "packages/media/src/main.css:170",
+        "packages/media/src/main.css:265",
+        "packages/media/src/main.css:270",
+        "packages/media/src/utils.ts:99"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-toolbar--hide",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:122",
+        "packages/media/src/diff/controller.ts:26"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-toolbar--pin",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/main.css:265"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-tooltipped",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:34",
+        "packages/media/src/fix-table-ir.ts:41",
+        "packages/media/src/fix-table-ir.ts:48",
+        "packages/media/src/fix-table-ir.ts:55",
+        "packages/media/src/fix-table-ir.ts:62",
+        "packages/media/src/fix-table-ir.ts:69",
+        "packages/media/src/fix-table-ir.ts:76",
+        "packages/media/src/fix-table-ir.ts:83",
+        "packages/media/src/fix-table-ir.ts:90"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-tooltipped__n",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/fix-table-ir.ts:34",
+        "packages/media/src/fix-table-ir.ts:41",
+        "packages/media/src/fix-table-ir.ts:48",
+        "packages/media/src/fix-table-ir.ts:55",
+        "packages/media/src/fix-table-ir.ts:62",
+        "packages/media/src/fix-table-ir.ts:69",
+        "packages/media/src/fix-table-ir.ts:76",
+        "packages/media/src/fix-table-ir.ts:83",
+        "packages/media/src/fix-table-ir.ts:90"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-wysiwyg",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/agent-activity-controller.ts:130",
+        "packages/media/src/agent-activity-controller.ts:37",
+        "packages/media/src/context-menu.ts:363",
+        "packages/media/src/context-menu.ts:714",
+        "packages/media/src/cursor-manager.ts:324",
+        "packages/media/src/diagnostic-visualizer.ts:1279",
+        "packages/media/src/diagnostic-visualizer.ts:140",
+        "packages/media/src/diagnostic-visualizer.ts:394",
+        "packages/media/src/diagnostic-visualizer.ts:507",
+        "packages/media/src/diagnostic-visualizer.ts:812",
+        "packages/media/src/diagnostic-visualizer.ts:886",
+        "packages/media/src/editor-context-controller.ts:62",
+        "packages/media/src/editor-context-controller.ts:82",
+        "packages/media/src/find-replace.ts:925",
+        "packages/media/src/find-replace.ts:936",
+        "packages/media/src/init-vditor.ts:416",
+        "packages/media/src/init-vditor.ts:531",
+        "packages/media/src/init-vditor.ts:617",
+        "packages/media/src/init-vditor.ts:650",
+        "packages/media/src/inline-suggestion-ui.ts:295",
+        "packages/media/src/line-number-renderer.ts:5",
+        "packages/media/src/main.css:183",
+        "packages/media/src/main.css:60",
+        "packages/media/src/main.css:67",
+        "packages/media/src/read-only-ui.ts:196",
+        "packages/media/src/read-only-ui.ts:79",
+        "packages/media/src/vscode-integrator.ts:580"
+      ]
+    },
+    {
+      "kind": "class",
+      "key": "vditor-wysiwyg__block",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:1038",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:1125",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:578",
+        "packages/media/src/renderers/builtin/KanbanRenderer.ts:292",
+        "packages/media/src/renderers/builtin/KanbanRenderer.ts:82",
+        "packages/media/src/renderers/builtin/PlaygroundRenderer.ts:59",
+        "packages/media/src/renderers/builtin/TableRenderer.ts:110",
+        "packages/media/src/renderers/builtin/TableRenderer.ts:741",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:180",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:562"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "currentMode",
+      "verdict": "present in both",
+      "declared": {
+        "old": "currentMode: \"sv\" | \"wysiwyg\" | \"ir\";",
+        "new": "currentMode: \"sv\" | \"wysiwyg\" | \"ir\";"
+      },
+      "sites": [
+        "packages/media/src/utils.ts:88"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "ir.element",
+      "verdict": "present in both",
+      "declared": {
+        "old": "element: HTMLPreElement;",
+        "new": "element: HTMLPreElement;"
+      },
+      "sites": [
+        "packages/media/src/content-sync.ts:35",
+        "packages/media/src/context-menu.ts:676",
+        "packages/media/src/fix-table-ir.ts:13",
+        "packages/media/src/image-uri-converter.ts:197",
+        "packages/media/src/init-vditor.ts:835",
+        "packages/media/src/save-cleaning.ts:121",
+        "packages/media/src/save-cleaning.ts:130",
+        "packages/media/src/vscode-integrator.ts:638",
+        "packages/media/src/wiki-link-handler.ts:232",
+        "packages/media/src/wiki-link-handler.ts:460",
+        "packages/media/src/wiki-link-handler.ts:53"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "ir.processAfterRender",
+      "verdict": "present in both",
+      "declared": {
+        "old": null,
+        "new": null
+      },
+      "sites": [
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:294",
+        "packages/media/src/renderers/builtin/DashboardRenderer.ts:295",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:402",
+        "packages/media/src/renderers/builtin/WidgetRenderer.ts:403"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "lute",
+      "verdict": "present in both",
+      "declared": {
+        "old": "lute: Lute;",
+        "new": "lute: Lute;"
+      },
+      "sites": [
+        "packages/media/src/clipboard-selection.js:44",
+        "packages/media/src/main.ts:37"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "lute.VditorIRDOM2HTML",
+      "verdict": "present in both",
+      "declared": {
+        "old": null,
+        "new": null
+      },
+      "sites": [
+        "packages/media/src/save-cleaning.ts:121"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "lute.VditorIRDOM2Md",
+      "verdict": "present in both",
+      "declared": {
+        "old": null,
+        "new": null
+      },
+      "sites": [
+        "packages/media/src/save-cleaning.ts:130"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "options.contextmenu",
+      "verdict": "absent in both (ours)",
+      "declared": {
+        "old": null,
+        "new": null
+      },
+      "sites": [
+        "packages/media/src/init-vditor.ts:658",
+        "packages/media/src/init-vditor.ts:661"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "options.preview",
+      "verdict": "present in both",
+      "declared": {
+        "old": "preview: string;",
+        "new": "preview: string;"
+      },
+      "sites": [
+        "packages/media/src/utils.ts:89"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "options.theme",
+      "verdict": "present in both",
+      "declared": {
+        "old": "theme?: IPreviewTheme;",
+        "new": "theme?: IPreviewTheme;"
+      },
+      "sites": [
+        "packages/media/src/utils.ts:87"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "sv.element",
+      "verdict": "TYPE CHANGED",
+      "declared": {
+        "old": "element: HTMLPreElement;",
+        "new": "element: HTMLTextAreaElement;"
+      },
+      "sites": [
+        "packages/media/src/image-uri-converter.ts:197"
+      ]
+    },
+    {
+      "kind": "internal",
+      "key": "wysiwyg.element",
+      "verdict": "present in both",
+      "declared": {
+        "old": "element: HTMLPreElement;",
+        "new": "element: HTMLPreElement;"
+      },
+      "sites": [
+        "packages/media/src/image-uri-converter.ts:197",
+        "packages/media/src/init-vditor.ts:835",
+        "packages/media/src/wiki-link-handler.ts:232",
+        "packages/media/src/wiki-link-handler.ts:460",
+        "packages/media/src/wiki-link-handler.ts:53"
+      ]
+    },
+    {
+      "kind": "lute",
+      "key": "Md2VditorIRDOM",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/main.ts:38"
+      ]
+    },
+    {
+      "kind": "lute",
+      "key": "VditorIRDOM2HTML",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/save-cleaning.ts:121"
+      ]
+    },
+    {
+      "kind": "lute",
+      "key": "VditorIRDOM2Md",
+      "verdict": "present in both",
+      "sites": [
+        "packages/media/src/main.ts:38",
+        "packages/media/src/save-cleaning.ts:130"
+      ]
+    }
+  ]
+}
